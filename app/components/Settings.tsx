@@ -31,6 +31,8 @@ import {
   updateSettings,
 } from "@/app/settings/actions";
 
+import NotificationPermission from "@/app/components/NotificationPermission";
+
 type ToggleProps = {
   label: string;
   description: string;
@@ -83,7 +85,7 @@ const settingsSections = [
   { id: "preferences", label: "Preferences", icon: SlidersHorizontal },
   { id: "notifications", label: "Notifications", icon: Bell },
   { id: "privacy", label: "Privacy & security", icon: ShieldCheck },
-  { id: "about", label: "About LifeOS", icon: Info },
+  { id: "about", label: "About Lumora", icon: Info },
 ];
 
 const initialSettings: SettingsData = {
@@ -130,8 +132,7 @@ export default function Settings() {
           weekStart: data.preferences.weekStart,
           timeFormat: data.preferences.timeFormat,
           emailNotifications: data.preferences.emailNotifications,
-          reminderNotifications:
-            data.preferences.reminderNotifications,
+          reminderNotifications: data.preferences.reminderNotifications,
           habitNotifications: data.preferences.habitNotifications,
           weeklySummary: data.preferences.weeklySummary,
         });
@@ -212,6 +213,8 @@ export default function Settings() {
 
   return (
     <section className="settings-page">
+
+      {/* Settings header */}
       <div className="settings-hero">
         <div>
           <div className="section-eyebrow">
@@ -224,7 +227,7 @@ export default function Settings() {
           </h1>
 
           <p>
-            Personalise your LifeOS experience and manage your preferences.
+            Personalise your Lumora experience and manage your preferences.
           </p>
         </div>
 
@@ -249,12 +252,13 @@ export default function Settings() {
         </button>
       </div>
 
+      {/* Account information */}
       <div className="settings-demo-note">
         <Sparkles size={15} />
         <span>
           {loading
             ? "Loading your personal settings..."
-            : "Your preferences are connected to your personal LifeOS account."}
+            : "Your preferences are connected to your personal Lumora account."}
         </span>
       </div>
 
@@ -270,6 +274,8 @@ export default function Settings() {
       )}
 
       <div className="settings-layout">
+
+        {/* Sidebar navigation */}
         <aside className="settings-navigation">
           <span className="settings-nav-heading">
             SETTINGS MENU
@@ -288,6 +294,7 @@ export default function Settings() {
               >
                 <Icon size={16} />
                 <span>{section.label}</span>
+
                 <ChevronRight
                   size={14}
                   className="settings-nav-arrow"
@@ -300,17 +307,21 @@ export default function Settings() {
             <div className="settings-nav-bottom-icon">
               <CircleHelp size={16} />
             </div>
+
             <strong>Need a hand?</strong>
             <p>Your personal workspace is still evolving.</p>
           </div>
         </aside>
 
+        {/* Main settings content */}
         <div className="settings-content">
+
           <div className="settings-content-heading">
             <div>
               <span className="settings-overline">
                 PERSONALISE
               </span>
+
               <h2>{sectionTitle}</h2>
             </div>
 
@@ -329,15 +340,27 @@ export default function Settings() {
 
           {loading ? (
             <div className="settings-section">
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                }}
+              >
                 <LoaderCircle size={18} className="animate-spin" />
                 <span>Loading your settings...</span>
               </div>
             </div>
           ) : (
             <>
+
+              {/* =================================
+                  PROFILE
+              ================================= */}
+
               {activeSection === "profile" && (
                 <div className="settings-section">
+
                   <div className="settings-profile-preview">
                     <div className="settings-avatar">
                       {form.name.trim().charAt(0).toUpperCase() || "U"}
@@ -377,6 +400,7 @@ export default function Settings() {
 
                     <div className="settings-input-icon">
                       <Mail size={15} />
+
                       <input
                         id="settings-email"
                         type="email"
@@ -412,11 +436,17 @@ export default function Settings() {
                       {form.bio.length}/180 characters
                     </span>
                   </div>
+
                 </div>
               )}
 
+              {/* =================================
+                  PREFERENCES
+              ================================= */}
+
               {activeSection === "preferences" && (
                 <div className="settings-section">
+
                   <div className="settings-preference-item">
                     <div className="settings-preference-icon">
                       <IndianRupee size={17} />
@@ -450,7 +480,7 @@ export default function Settings() {
                     <div className="settings-preference-copy">
                       <strong>Date format</strong>
                       <span>
-                        Choose how dates appear throughout LifeOS.
+                        Choose how dates appear throughout Lumora.
                       </span>
                     </div>
 
@@ -521,11 +551,17 @@ export default function Settings() {
                       integration step.
                     </span>
                   </div>
+
                 </div>
               )}
 
+              {/* =================================
+                  NOTIFICATIONS
+              ================================= */}
+
               {activeSection === "notifications" && (
                 <div className="settings-section">
+
                   <div className="settings-notification-intro">
                     <div className="settings-notification-icon">
                       <Bell size={19} />
@@ -537,6 +573,29 @@ export default function Settings() {
                         Choose which types of updates you'd like to receive.
                       </p>
                     </div>
+                  </div>
+
+                  {/* Compact browser push notification section */}
+                  <div className="settings-push-card">
+
+                    <div className="settings-push-card-heading">
+                      <div>
+                        <Smartphone size={16} />
+                        <strong>Push notifications</strong>
+                      </div>
+
+                      <span className="settings-version">
+                        BROWSER
+                      </span>
+                    </div>
+
+                    <p>
+                      Get reminders and important updates directly on
+                      your device.
+                    </p>
+
+                    <NotificationPermission />
+
                   </div>
 
                   <SettingToggle
@@ -578,16 +637,22 @@ export default function Settings() {
                   <div className="settings-info-strip">
                     <Info size={15} />
                     <span>
-                      These notification preferences are saved. Actual
-                      email and push delivery requires a notification
-                      service.
+                      Browser notification permission is separate from
+                      your notification preferences. Scheduled reminder
+                      delivery will be connected in a later step.
                     </span>
                   </div>
+
                 </div>
               )}
 
+              {/* =================================
+                  PRIVACY & SECURITY
+              ================================= */}
+
               {activeSection === "privacy" && (
                 <div className="settings-section">
+
                   <div className="settings-security-banner">
                     <div>
                       <ShieldCheck size={22} />
@@ -597,6 +662,7 @@ export default function Settings() {
                       <strong>
                         Your data deserves protection.
                       </strong>
+
                       <p>
                         Your personal workspace uses Supabase
                         authentication and user-level database access
@@ -666,11 +732,17 @@ export default function Settings() {
                       Supabase policies.
                     </span>
                   </div>
+
                 </div>
               )}
 
+              {/* =================================
+                  ABOUT LUMORA
+              ================================= */}
+
               {activeSection === "about" && (
                 <div className="settings-section">
+
                   <div className="settings-about-brand">
                     <div className="settings-about-logo">
                       <Monitor size={27} />
@@ -678,7 +750,7 @@ export default function Settings() {
 
                     <div>
                       <h3>
-                        lifeOS<span>.</span>
+                        Lumora<span>.</span>
                       </h3>
                       <p>Your life, organised.</p>
                     </div>
@@ -689,7 +761,7 @@ export default function Settings() {
                   </div>
 
                   <p className="settings-about-description">
-                    LifeOS is a personal command centre designed to
+                    Lumora is a personal command centre designed to
                     bring everyday life into one organised space —
                     from your daily tasks and habits to fitness,
                     finances and personal notes.
@@ -699,12 +771,15 @@ export default function Settings() {
                     <div>
                       <Check size={14} /> Daily organisation
                     </div>
+
                     <div>
                       <Check size={14} /> Habit and fitness tracking
                     </div>
+
                     <div>
                       <Check size={14} /> Personal finance overview
                     </div>
+
                     <div>
                       <Check size={14} /> Notes and analytics
                     </div>
@@ -712,19 +787,24 @@ export default function Settings() {
 
                   <div className="settings-about-footer">
                     <Smartphone size={17} />
+
                     <div>
                       <strong>
                         Built for your everyday life.
                       </strong>
+
                       <span>
                         Web first · Mobile experience planned
                       </span>
                     </div>
                   </div>
+
                 </div>
               )}
+
             </>
           )}
+
         </div>
       </div>
     </section>

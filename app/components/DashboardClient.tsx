@@ -25,6 +25,7 @@ import {
   ChartNoAxesCombined,
   TrendingUp,
   Clock3,
+  Heart
 } from "lucide-react";
 
 import DailyLog from "./DailyLog";
@@ -39,6 +40,8 @@ import Notes from "./Notes";
 import Settingss from "./Settings";
 import ActivityHeatmap from "./ActivityHeatmap";
 import Goals from "./Goals";
+import SelfCare from "./SelfCare";
+
 
 import { createClient } from "@/lib/supabase/client";
 
@@ -66,6 +69,7 @@ const navigation = [
   { name: "Analytics", icon: ChartNoAxesCombined },
   { name: "Notes", icon: NotebookPen },
   { name: "Goals", icon: Target },
+  { name: "Self Care", icon: Heart },
 ];
 
 type WeeklyDay = {
@@ -103,6 +107,7 @@ function formatCurrency(amount: number) {
 export default function Home() {
   const [activePage, setActivePage] = useState("Overview");
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
 
   // TASKS
   const [tasks, setTasks] = useState<DailyTask[]>([]);
@@ -125,6 +130,8 @@ export default function Home() {
   const [overviewError, setOverviewError] = useState("");
 
   const [formattedDate, setFormattedDate] = useState("");
+  const [profileName, setProfileName] = useState("My Account");
+  const [profileAvatar, setProfileAvatar] = useState("");
 
   const completedTasks = tasks.filter((task) => task.done).length;
   const completedHabits = habits.filter((habit) => habit.done).length;
@@ -198,6 +205,46 @@ export default function Home() {
       active = false;
     };
   }, []);
+
+  // LOAD USER PROFILE
+useEffect(() => {
+  let active = true;
+
+  async function loadProfile() {
+    const supabase = createClient();
+
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
+
+    if (!active || error || !user) return;
+
+    const metadata = user.user_metadata || {};
+
+    const name =
+      metadata.full_name ||
+      metadata.name ||
+      metadata.display_name ||
+      user.email?.split("@")[0] ||
+      "My Account";
+
+    const avatar =
+      metadata.avatar_url ||
+      metadata.picture ||
+      metadata.avatar ||
+      "";
+
+    setProfileName(name);
+    setProfileAvatar(avatar);
+  }
+
+  loadProfile();
+
+  return () => {
+    active = false;
+  };
+}, []);
 
   // TASK ACTIONS
   const toggleTask = async (id: string) => {
@@ -634,12 +681,20 @@ export default function Home() {
     Notes: "Your notes",
     Settings: "Settings",
     Goals: "Goals & milestones",
+    SelfCare: "Self care & wellness",
   };
 
   const weeklyMax = Math.max(
     ...weeklyActivity.map((day) => day.total),
     1
   );
+
+  const profileInitials = profileName
+  .trim()
+  .split(/\s+/)
+  .slice(0, 2)
+  .map((word) => word[0]?.toUpperCase())
+  .join("") || "U";
 
   return (
     <div className="app-shell">
@@ -746,10 +801,25 @@ export default function Home() {
           </div>
 
           <div className="profile-card">
-            <div className="avatar">K</div>
+            <div className="avatar">
+  {profileAvatar ? (
+    <img
+      src={profileAvatar}
+      alt={profileName}
+      style={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover",
+        borderRadius: "50%",
+      }}
+    />
+  ) : (
+    profileInitials
+  )}
+</div>
 
             <div className="profile-details">
-              <div className="profile-name">My Account</div>
+              <div className="profile-name">{profileName}</div>
               <div className="profile-status">
                 <span className="status-dot" />
                 Personal workspace
@@ -769,6 +839,45 @@ export default function Home() {
           </div>
         </div>
       </aside>
+      {/* MOBILE BOTTOM NAVIGATION */}
+<nav className="mobile-bottom-nav">
+  {[
+    { name: "Overview", icon: LayoutDashboard },
+    { name: "Daily Log", icon: CalendarDays },
+    { name: "Fitness", icon: Dumbbell },
+    { name: "Reminders", icon: Bell },
+  ].map((item) => {
+    const Icon = item.icon;
+    const active = activePage === item.name;
+
+    return (
+      <button
+        key={item.name}
+        className={`mobile-nav-item ${active ? "active" : ""}`}
+        onClick={() => {
+          setActivePage(item.name);
+          setSidebarOpen(false);
+        }}
+      >
+        <Icon size={19} strokeWidth={1.8} />
+        <span>{item.name}</span>
+      </button>
+    );
+  })}
+
+  <button
+    className={`mobile-nav-item ${
+      sidebarOpen ||
+      !["Overview", "Daily Log", "Fitness", "Reminders"].includes(activePage)
+        ? "active"
+        : ""
+    }`}
+    onClick={() => setSidebarOpen(true)}
+  >
+    <Menu size={19} strokeWidth={1.8} />
+    <span>More</span>
+  </button>
+</nav>
 
       <main className="main-area">
         <header className="topbar">
@@ -816,7 +925,7 @@ export default function Home() {
               <Bell size={17} />
             </button>
 
-            <div className="avatar">K</div>
+            <div className="profile-name">{profileName}</div>
           </div>
         </header>
 
@@ -1447,6 +1556,8 @@ export default function Home() {
           <Finance />
         ) : activePage === "Goals" ? (
         <Goals />
+        ) : activePage === "Self Care" ? (
+       <SelfCare />
         ) : activePage === "Analytics" ? (
         <Analytics />
         ) : activePage === "Notes" ? (
@@ -1492,7 +1603,132 @@ export default function Home() {
             </div>
           </section>
         )}
-      </main>
+            </main>
+
+      {/* MOBILE BOTTOM NAVIGATION */}
+      <nav className="mobile-bottom-nav">
+        <button
+          className={`mobile-nav-item ${activePage === "Overview" ? "active" : ""}`}
+          onClick={() => {
+            setActivePage("Overview");
+            setMobileMoreOpen(false);
+          }}
+        >
+          <LayoutDashboard size={20} />
+          <span>Home</span>
+        </button>
+
+        <button
+          className={`mobile-nav-item ${activePage === "Daily Log" ? "active" : ""}`}
+          onClick={() => {
+            setActivePage("Daily Log");
+            setMobileMoreOpen(false);
+          }}
+        >
+          <CalendarDays size={20} />
+          <span>Daily Log</span>
+        </button>
+
+        <button
+          className={`mobile-nav-item ${activePage === "Fitness" ? "active" : ""}`}
+          onClick={() => {
+            setActivePage("Fitness");
+            setMobileMoreOpen(false);
+          }}
+        >
+          <Dumbbell size={20} />
+          <span>Fitness</span>
+        </button>
+
+        <button
+          className={`mobile-nav-item ${activePage === "Reminders" ? "active" : ""}`}
+          onClick={() => {
+            setActivePage("Reminders");
+            setMobileMoreOpen(false);
+          }}
+        >
+          <Bell size={20} />
+          <span>Reminders</span>
+        </button>
+
+        <button
+          className={`mobile-nav-item ${
+            mobileMoreOpen ||
+            !["Overview", "Daily Log", "Fitness", "Reminders"].includes(activePage)
+              ? "active"
+              : ""
+          }`}
+          onClick={() => setMobileMoreOpen((current) => !current)}
+        >
+          {mobileMoreOpen ? <X size={20} /> : <Menu size={20} />}
+          <span>More</span>
+        </button>
+      </nav>
+
+      {mobileMoreOpen && (
+        <>
+          <div
+            className="mobile-more-backdrop"
+            onClick={() => setMobileMoreOpen(false)}
+          />
+
+          <div className="mobile-more-panel">
+            <div className="mobile-more-heading">
+              <div>
+                <span>EXPLORE LUMORA</span>
+                <p>Your other spaces</p>
+              </div>
+
+              <button
+                onClick={() => setMobileMoreOpen(false)}
+                aria-label="Close menu"
+              >
+                <X size={19} />
+              </button>
+            </div>
+
+            <div className="mobile-more-grid">
+              {navigation
+                .filter((item) =>
+                  !["Overview", "Daily Log", "Fitness", "Reminders"].includes(item.name)
+                )
+                .map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <button
+                      key={item.name}
+                      className={`mobile-more-item ${
+                        activePage === item.name ? "active" : ""
+                      }`}
+                      onClick={() => {
+                        setActivePage(item.name);
+                        setMobileMoreOpen(false);
+                      }}
+                    >
+                      <Icon size={19} />
+                      <span>{item.name}</span>
+                    </button>
+                  );
+                })}
+
+              <button
+                className={`mobile-more-item ${
+                  activePage === "Settings" ? "active" : ""
+                }`}
+                onClick={() => {
+                  setActivePage("Settings");
+                  setMobileMoreOpen(false);
+                }}
+              >
+                <Settings size={19} />
+                <span>Settings</span>
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
     </div>
   );
 }

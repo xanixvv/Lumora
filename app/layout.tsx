@@ -1,11 +1,18 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
+import ServiceWorkerRegistration from "./components/ServiceWorkerRegistration";
 
 export const metadata: Metadata = {
-  title: "LifeOS — Your Life, Organized",
-  description:
-    "Your personal space to manage fitness, finances, habits and everyday life.",
+  title: "Lumora",
+  description: "Your personal life tracker",
+  manifest: "/manifest.webmanifest",
+  applicationName: "Lumora",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Lumora",
+  },
 };
 
 export default function RootLayout({
@@ -15,7 +22,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ServiceWorkerRegistration/>
+        {children}</body>
     </html>
   );
 }
