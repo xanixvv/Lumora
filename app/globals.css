@@ -12189,3 +12189,938 @@ html body .main-area [class*="error"]{padding-left:16px!important}
     width: 100%;
   }
 }
+
+
+/* =========================================
+   LUMORA — WATER TRACKER
+========================================= */
+
+.water-tracker {
+  margin: 0 0 18px;
+  padding: 25px 28px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 19px;
+  background: var(--card);
+  box-shadow: 0 5px 24px rgba(40, 40, 30, .035);
+}
+
+.water-tracker-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.water-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.water-eyebrow svg {
+  color: #789f9b;
+}
+
+.water-tracker-header h3 {
+  margin: 8px 0 4px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.water-tracker-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.water-goal-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+.water-goal-pill span {
+  color: var(--muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.water-goal-pill strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.water-tracker-content {
+  display: grid;
+  grid-template-columns: minmax(130px, .75fr) minmax(0, 1.5fr);
+  align-items: center;
+  gap: 32px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.water-glass-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.water-glass {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 150px;
+  height: 190px;
+  color: #789f9b;
+}
+
+.water-glass-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.water-glass-fill {
+  transition: y .65s cubic-bezier(.2,.75,.25,1),
+              height .65s cubic-bezier(.2,.75,.25,1);
+}
+
+.water-glass-shine {
+  pointer-events: none;
+}
+
+.water-glass-percent {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  color: #365c58;
+  font-size: 14px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.water-glass-caption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.water-glass-caption svg {
+  color: #789f9b;
+}
+
+.water-tracker-details {
+  min-width: 0;
+}
+
+.water-progress-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.water-count {
+  margin-top: 5px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 48px;
+  line-height: 1.15;
+}
+
+.water-count span {
+  color: var(--muted);
+  font-size: 23px;
+}
+
+.water-total {
+  margin: 4px 0 20px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.water-progress-track {
+  width: 100%;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--soft);
+}
+
+.water-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a8c9bf, #719a91);
+  transition: width .55s ease;
+}
+
+.water-progress-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.water-counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.water-counter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: transform .2s ease, opacity .2s ease,
+              background .2s ease;
+}
+
+.water-counter-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.water-counter-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.water-minus {
+  width: 43px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.water-add {
+  flex: 1;
+  padding: 0 17px;
+  border: 0;
+  background: #789f95;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.water-add:hover:not(:disabled) {
+  background: #648b81;
+}
+
+.water-goal-reached {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 14px;
+  color: #668a72;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.water-error {
+  margin: 12px 0 0;
+  color: var(--red);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.water-spinner {
+  animation: water-spin 1s linear infinite;
+}
+
+@keyframes water-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 600px) {
+  .water-tracker {
+    padding: 20px 17px;
+  }
+
+  .water-tracker-content {
+    grid-template-columns: 110px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .water-glass {
+    width: 112px;
+    height: 155px;
+  }
+
+  .water-count {
+    font-size: 39px;
+  }
+
+  .water-count span {
+    font-size: 19px;
+  }
+
+  .water-counter-controls {
+    gap: 7px;
+  }
+
+  .water-add {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 370px) {
+  .water-tracker-content {
+    grid-template-columns: 1fr;
+  }
+
+  .water-glass {
+    width: 125px;
+    height: 155px;
+  }
+
+  .water-glass-area {
+    margin-bottom: 5px;
+  }
+}
+
+
+/* ==========================================
+   LUMORA — SLEEP TRACKER
+========================================== */
+
+.sleep-tracker {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  margin-bottom: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle at 90% 0%,
+      rgba(145, 125, 190, 0.09),
+      transparent 34%
+    ),
+    var(--card);
+}
+
+.sleep-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.sleep-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.sleep-heading h2 {
+  margin: 9px 0 5px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 22px;
+  letter-spacing: -.6px;
+}
+
+.sleep-heading p,
+.sleep-entry-heading p,
+.sleep-history-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sleep-heading-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: #b8a7dc;
+  background: rgba(145, 125, 190, .09);
+}
+
+.sleep-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 16px;
+}
+
+.sleep-duration-panel,
+.sleep-entry-panel {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .018);
+}
+
+.sleep-duration-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.sleep-duration-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.sleep-duration-top svg {
+  color: #b8a7dc;
+}
+
+.sleep-duration-value {
+  margin-top: 18px;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: clamp(36px, 5vw, 49px);
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.sleep-goal-copy {
+  min-height: 18px;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.sleep-progress-track {
+  height: 7px;
+  overflow: hidden;
+  margin-top: 24px;
+  border-radius: 20px;
+  background: var(--soft);
+}
+
+.sleep-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #776aab, #b9a6dc);
+  box-shadow: 0 0 12px rgba(170, 145, 220, .2);
+  transition: width .4s ease;
+}
+
+.sleep-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.sleep-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.sleep-stats > div {
+  display: grid;
+  grid-template-columns: 17px 1fr;
+  align-items: center;
+  gap: 5px 7px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.sleep-stats svg {
+  color: #b8a7dc;
+}
+
+.sleep-stats span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.sleep-stats strong {
+  grid-column: 1 / -1;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sleep-entry-heading,
+.sleep-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sleep-entry-heading {
+  margin-bottom: 19px;
+}
+
+.sleep-entry-heading h3,
+.sleep-history-heading h3 {
+  margin: 0 0 5px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sleep-entry-heading > svg {
+  color: #b8a7dc;
+}
+
+.sleep-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.sleep-field > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.sleep-field > span svg {
+  color: #b8a7dc;
+}
+
+.sleep-field input,
+.sleep-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  outline: none;
+  background: var(--soft);
+  color: var(--ink);
+  color-scheme: dark;
+  font-family: var(--sans);
+  font-size: 11px;
+  transition: border-color .2s ease;
+}
+
+.sleep-field input:focus,
+.sleep-field textarea:focus {
+  border-color: rgba(184, 167, 220, .55);
+}
+
+.sleep-field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.sleep-quality {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 17px 0;
+}
+
+.sleep-quality > span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.sleep-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sleep-stars button {
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  opacity: .45;
+  transition: .2s ease;
+}
+
+.sleep-stars button.selected {
+  color: #c6a7e8;
+  opacity: 1;
+}
+
+.sleep-stars button:hover {
+  transform: scale(1.12);
+}
+
+.sleep-notes-field {
+  margin-top: 12px;
+}
+
+.sleep-save-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(184, 167, 220, .2);
+  border-radius: 9px;
+  background: rgba(145, 125, 190, .13);
+  color: #c9b8e7;
+  font-size: 11px;
+  font-weight: 700;
+  transition: .2s ease;
+}
+
+.sleep-save-button:hover:not(:disabled) {
+  background: rgba(145, 125, 190, .22);
+  transform: translateY(-1px);
+}
+
+.sleep-save-button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+
+.sleep-feedback {
+  padding: 9px 11px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.sleep-feedback.error {
+  background: rgba(241, 142, 150, .09);
+  color: var(--red);
+}
+
+.sleep-feedback.success {
+  background: rgba(141, 217, 176, .09);
+  color: var(--green);
+}
+
+.sleep-history {
+  margin-top: 18px;
+  padding: 19px 20px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .018);
+}
+
+.sleep-average {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #b8a7dc;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.sleep-history-list {
+  margin-top: 14px;
+}
+
+.sleep-history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sleep-history-row:last-child {
+  border-bottom: 0;
+}
+
+.sleep-history-date {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.sleep-history-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 10px;
+  color: #b8a7dc;
+  background: rgba(145, 125, 190, .1);
+}
+
+.sleep-history-date > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sleep-history-date strong {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sleep-history-date span {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.sleep-history-duration {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sleep-history-rating {
+  min-width: 48px;
+  color: #b8a7dc;
+  font-size: 10px;
+  text-align: right;
+}
+
+.sleep-empty,
+.sleep-loading {
+  padding: 24px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.sleep-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+}
+
+.sleep-spinner {
+  animation: sleep-spin 1s linear infinite;
+}
+
+@keyframes sleep-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 850px) {
+  .sleep-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .sleep-tracker {
+    padding: 17px;
+  }
+
+  .sleep-duration-panel,
+  .sleep-entry-panel {
+    padding: 16px;
+  }
+
+  .sleep-history {
+    padding: 15px;
+  }
+
+  .sleep-quality {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sleep-history-row {
+    gap: 7px;
+  }
+
+  .sleep-history-rating {
+    min-width: 42px;
+  }
+}
+
+
+/* ==========================================
+   LUMORA — WELLNESS CARD REFINEMENT
+   Proper spacing + premium typography
+========================================== */
+
+/* WATER CARD */
+
+.water-tracker {
+  padding: 34px 38px !important;
+}
+
+.water-tracker-header {
+  padding: 0 !important;
+  margin: 0 0 30px !important;
+}
+
+.water-tracker-header h2 {
+  margin: 12px 0 8px !important;
+  font-family: var(--serif) !important;
+  font-size: 32px !important;
+  font-weight: 500 !important;
+  letter-spacing: -1.2px !important;
+  line-height: 1.2 !important;
+  color: var(--ink) !important;
+}
+
+.water-tracker-header p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+  color: var(--muted) !important;
+}
+
+/* SLEEP CARD */
+
+.sleep-tracker {
+  padding: 34px 38px !important;
+}
+
+.sleep-heading {
+  padding: 0 !important;
+  margin: 0 0 30px !important;
+  align-items: center;
+}
+
+.sleep-heading h2 {
+  margin: 12px 0 8px !important;
+  font-family: var(--serif) !important;
+  font-size: 32px !important;
+  font-weight: 500 !important;
+  letter-spacing: -1.2px !important;
+  line-height: 1.2 !important;
+  color: var(--ink) !important;
+}
+
+.sleep-heading p {
+  margin: 0 !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+  color: var(--muted) !important;
+}
+
+.sleep-eyebrow {
+  font-size: 9px !important;
+  letter-spacing: 1.8px !important;
+  font-weight: 700 !important;
+}
+
+.sleep-heading-icon {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 15px !important;
+}
+
+/* MOBILE SPACING */
+
+@media (max-width: 600px) {
+  .water-tracker,
+  .sleep-tracker {
+    padding: 23px 20px !important;
+  }
+
+  .water-tracker-header,
+  .sleep-heading {
+    margin-bottom: 23px !important;
+  }
+
+  .water-tracker-header h2,
+  .sleep-heading h2 {
+    font-size: 27px !important;
+  }
+}
+
+/* LUMORA — FIX WELLNESS CARD INNER SPACING */
+
+/* Water tracker */
+.water-tracker > * {
+  margin-left: 22px !important;
+  margin-right: 22px !important;
+}
+
+.water-tracker > *:first-child {
+  margin-top: 22px !important;
+}
+
+/* Sleep tracker heading */
+.sleep-heading {
+  box-sizing: border-box !important;
+  padding: 18px 22px 0 !important;
+  margin: 0 0 24px !important;
+}
+
+/* Sleep tracker content */
+.sleep-tracker > .sleep-main-grid,
+.sleep-tracker > .sleep-history {
+  margin-left: 22px !important;
+  margin-right: 22px !important;
+}
+
+/* Bottom breathing room */
+.sleep-tracker {
+  padding-bottom: 22px !important;
+}
+
+@media (max-width: 600px) {
+  .water-tracker > * {
+    margin-left: 15px !important;
+    margin-right: 15px !important;
+  }
+
+  .sleep-heading {
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+  }
+
+  .sleep-tracker > .sleep-main-grid,
+  .sleep-tracker > .sleep-history {
+    margin-left: 15px !important;
+    margin-right: 15px !important;
+  }
+}

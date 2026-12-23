@@ -41,7 +41,8 @@ import Settingss from "./Settings";
 import ActivityHeatmap from "./ActivityHeatmap";
 import Goals from "./Goals";
 import SelfCare from "./SelfCare";
-
+import WaterTracker from "./WaterTracker";
+import SleepTracker from "./SleepTracker";
 
 import { createClient } from "@/lib/supabase/client";
 
@@ -1043,6 +1044,9 @@ useEffect(() => {
                 </div>
               </div>
             </section>
+
+            <WaterTracker />
+            <SleepTracker />
 
             {/* TASKS AND HABITS */}
             <section className="section-grid">
