@@ -43,6 +43,7 @@ import Goals from "./Goals";
 import SelfCare from "./SelfCare";
 import WaterTracker from "./WaterTracker";
 import SleepTracker from "./SleepTracker";
+import AIChat from "./AIChat";
 
 import { createClient } from "@/lib/supabase/client";
 
@@ -62,6 +63,7 @@ import {
 
 const navigation = [
   { name: "Overview", icon: LayoutDashboard },
+  { name: "Lumora AI", icon: Sparkles },
   { name: "Daily Log", icon: CalendarDays },
   { name: "Fitness", icon: Dumbbell },
   { name: "Reminders", icon: Bell },
@@ -71,6 +73,7 @@ const navigation = [
   { name: "Notes", icon: NotebookPen },
   { name: "Goals", icon: Target },
   { name: "Self Care", icon: Heart },
+
 ];
 
 type WeeklyDay = {
@@ -674,6 +677,7 @@ useEffect(() => {
   const pageTitles: Record<string, string> = {
     Overview: "Your overview",
     "Daily Log": "Daily log",
+    LumoraAI: "Your personal assistant",
     Fitness: "Fitness tracker",
     Reminders: "Reminders",
     Finance: "Your finances",
@@ -1490,7 +1494,9 @@ useEffect(() => {
               LUMORA © 2026 · YOUR LIFE, YOUR PACE.
             </div>
           </>
-        ) : activePage === "Daily Log" ? (
+        ) : activePage === "Lumora AI" ? (
+  <AIChat />
+) : activePage === "Daily Log" ? (
           <>
             {taskError && (
               <div

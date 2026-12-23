@@ -24,6 +24,7 @@ import {
   CircleHelp,
   LoaderCircle,
   AlertCircle,
+  Moon
 } from "lucide-react";
 
 import {
@@ -122,6 +123,25 @@ export default function Settings() {
   const [passwordLoading, setPasswordLoading] = useState(false);
   const [passwordMessage, setPasswordMessage] = useState("");
   const [passwordError, setPasswordError] = useState("");
+
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+useEffect(() => {
+  const savedTheme = localStorage.getItem("lumora-theme");
+
+  if (savedTheme === "dark" || savedTheme === "light") {
+    setTheme(savedTheme);
+    document.documentElement.dataset.theme = savedTheme;
+  } else {
+    document.documentElement.dataset.theme = "light";
+  }
+}, []);
+
+function changeTheme(nextTheme: "light" | "dark") {
+  setTheme(nextTheme);
+  localStorage.setItem("lumora-theme", nextTheme);
+  document.documentElement.dataset.theme = nextTheme;
+}
 
   async function changePassword() {
   setPasswordError("");
@@ -389,6 +409,7 @@ export default function Settings() {
 
           {loading ? (
             <div className="settings-section">
+              
               <div
                 style={{
                   display: "flex",
@@ -495,6 +516,27 @@ export default function Settings() {
 
               {activeSection === "preferences" && (
                 <div className="settings-section">
+
+                  <div className="settings-preference-item">
+  <div className="settings-preference-icon">
+    <Moon size={17} />
+  </div>
+
+  <div className="settings-preference-copy">
+    <strong>Appearance</strong>
+    <span>Choose how Lumora looks across your devices.</span>
+  </div>
+
+  <select
+    value={theme}
+    onChange={(event) =>
+      changeTheme(event.target.value as "light" | "dark")
+    }
+  >
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</div>
 
                   <div className="settings-preference-item">
                     <div className="settings-preference-icon">
@@ -718,6 +760,7 @@ export default function Settings() {
                         policies.
                       </p>
                     </div>
+                    
 
                     <div className="settings-account-actions">
   <div className="settings-account-heading">
