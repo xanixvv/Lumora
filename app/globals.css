@@ -13887,59 +13887,31 @@ html[data-theme="dark"] .lumora-ai-composer {
     font-size: 30px;
   }
 }
-/* Lumora AI — Unified composer */
 
-.lumora-ai-composer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 12px 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: 0 4px 18px rgba(50, 35, 25, 0.04);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+/* LUMORA AI — FINAL UNIFIED COMPOSER FIX */
+
+html body .lumora-ai .lumora-ai-composer {
+  background: var(--ai-card) !important;
+  background-color: var(--ai-card) !important;
+  border: 1px solid var(--ai-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 4px 18px rgba(50, 35, 25, 0.05);
 }
 
-.lumora-ai-composer:focus-within {
-  border-color: rgba(151, 113, 82, 0.45);
-  box-shadow: 0 0 0 3px rgba(151, 113, 82, 0.08);
-}
-
-.lumora-ai-composer textarea {
-  flex: 1;
-  width: 100%;
-  min-width: 0;
-  min-height: 26px;
-  max-height: 140px;
-  padding: 4px 2px;
-  resize: none;
+html body .lumora-ai .lumora-ai-composer textarea,
+html body .lumora-ai .lumora-ai-composer textarea:focus {
   background: transparent !important;
+  background-color: transparent !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
-  color: var(--ink) !important;
-  font: inherit;
-  line-height: 1.5;
+  color: var(--ai-ink) !important;
+  -webkit-text-fill-color: var(--ai-ink) !important;
+  caret-color: var(--ai-ink) !important;
 }
 
-.lumora-ai-composer textarea::placeholder {
-  color: var(--muted) !important;
+html body .lumora-ai .lumora-ai-composer textarea::placeholder {
+  color: var(--ai-muted) !important;
+  -webkit-text-fill-color: var(--ai-muted) !important;
   opacity: 0.8;
-}
-
-.lumora-ai-composer textarea:focus {
-  background: transparent !important;
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-html[data-theme="dark"] .lumora-ai-composer {
-  background: var(--card);
-  border-color: var(--line);
-}
-
-html[data-theme="dark"] .lumora-ai-composer textarea {
-  color: var(--ink) !important;
 }
