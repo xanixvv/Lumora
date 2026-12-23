@@ -11817,3 +11817,40 @@ body{background:#f5f1f7!important;color:#30263b!important}
  .section-grid{gap:16px!important}
  .welcome-banner{padding:25px 22px!important}
 }
+
+
+/* LUMORA REFERENCE DESIGN — warm editorial planner */
+:root{--background:#fbf8f2;--surface:#fff;--surface-hover:#f5f0e8;--border:#eee8de;--foreground:#302b25;--muted:#898176;--accent:#c98d50;--green:#91a58f;--orange:#d39a5d;--red:#c98788;--lumora-ink:#302b25;--lumora-paper:#fbf8f2;--lumora-line:#eee8de;--lumora-terracotta:#c98d50;--lumora-sage:#91a58f;--lumora-rose:#d49ba0}
+html,body{background:var(--lumora-paper)!important;color:var(--lumora-ink)!important}
+body,button,input,select,textarea{font-family:var(--font-dm-sans),sans-serif}
+h1,h2,h3,h4,.page-heading,.section-title,.brand-name,.dl-intro h2,.dl-progress-heading h3,.dl-tasks-header h3{font-family:var(--font-playfair),Georgia,serif!important;font-weight:500;letter-spacing:-.035em}
+.app-shell{min-height:100vh;background:var(--lumora-paper)}
+.lumora-site-header{position:sticky;top:0;z-index:100;width:100%;background:rgba(251,248,242,.97);border-bottom:1px solid rgba(117,101,78,.12);backdrop-filter:blur(18px)}
+.lumora-header-inner{width:min(100%,1600px);min-height:66px;margin:auto;padding:0 clamp(14px,2.8vw,40px);display:flex;align-items:center;gap:clamp(12px,2vw,30px)}
+.lumora-brand{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;padding:0;border:0;background:none;color:var(--lumora-ink)}
+.lumora-brand-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--lumora-terracotta);color:white}
+.lumora-brand-word{font:500 19px/1 var(--font-playfair),Georgia,serif;letter-spacing:-.04em}
+.lumora-primary-nav{display:flex;align-items:center;gap:3px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.lumora-primary-nav::-webkit-scrollbar{display:none}
+.lumora-nav-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:33px;padding:0 10px;flex:0 0 auto;border:0;border-radius:999px;background:transparent;color:#766f64;font-size:11px;font-weight:500;transition:.18s}
+.lumora-nav-link:hover{background:#f1ebe1;color:var(--lumora-ink)}.lumora-nav-link.active{background:#302b25;color:#fff}.lumora-nav-link svg{display:none}
+.lumora-header-tools{display:flex;align-items:center;gap:8px;flex:0 0 auto}.lumora-saved-state{color:#9b9387;font-size:10px;white-space:nowrap}
+.lumora-header-date,.lumora-header-icon{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:33px;padding:0 9px;border:1px solid var(--lumora-line);border-radius:999px;background:#fff;color:#756d62;font-size:10px}.lumora-header-icon{width:33px;padding:0}
+.lumora-profile-chip{display:inline-flex;align-items:center;gap:7px;padding:3px 9px 3px 4px;border:1px solid var(--lumora-line);border-radius:999px;background:#fff;color:var(--lumora-ink);font-size:10px}
+.lumora-profile-avatar{width:25px;height:25px;overflow:hidden;display:grid;place-items:center;border-radius:50%;background:#e8d4c0;color:#654c37;font-size:9px;font-weight:700}.lumora-profile-avatar img{width:100%;height:100%;object-fit:cover}
+.main-area{width:min(100%,1600px);min-height:calc(100vh - 66px);margin:0 auto!important;padding:24px clamp(15px,2.8vw,40px) 58px!important}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:0 0 22px!important}.page-eyebrow{color:#9a9184!important;font-size:9px!important;letter-spacing:1.3px!important}
+.page-heading{color:var(--lumora-ink)!important;font-size:clamp(30px,3.2vw,40px)!important;line-height:1.08;margin:3px 0 5px!important}.page-subtitle{color:#8c8478!important;font-size:11px!important}.header-actions{gap:8px!important}
+.date-chip,.icon-button{background:#fff!important;border:1px solid var(--lumora-line)!important;color:#756d62!important}
+.welcome-banner{background:linear-gradient(110deg,#f7e9dd 0%,#f8eee5 55%,#edf0e8 100%)!important;border:1px solid #f0e5d9!important;border-radius:18px!important;color:var(--lumora-ink)!important;box-shadow:0 8px 25px rgba(91,72,49,.045)}
+.welcome-banner h2{color:var(--lumora-ink)!important;font-family:var(--font-playfair),Georgia,serif!important;font-size:29px!important;font-weight:500!important}.welcome-banner p{color:#82776a!important}.welcome-tag{color:#a96f3e!important}.welcome-decoration{color:rgba(145,165,143,.25)!important}
+.card,.section-card,.dl-summary-card,.dl-progress-card,.dl-tasks-card{background:#fff!important;border:1px solid rgba(118,99,73,.10)!important;border-radius:16px!important;box-shadow:0 5px 18px rgba(73,58,39,.045)}
+.stats-grid{gap:18px!important;margin-bottom:24px!important}.section-grid,.bottom-grid{gap:18px!important;margin-bottom:20px!important}.card{padding:21px!important}.section-card{padding:23px!important}
+.section-title{color:var(--lumora-ink)!important;font-size:18px!important}.section-description,.stat-label,.task-meta{color:#91897e!important}.stat-value{color:var(--lumora-ink)!important;font-family:var(--font-playfair),Georgia,serif!important;font-size:29px!important}
+.progress-track,.dl-progress-track{background:#eee9e0!important}.progress-fill,.dl-progress-fill{background:var(--lumora-sage)!important}.task-row,.habit-row{border-color:#eee9e1!important}.task-check{accent-color:var(--lumora-terracotta)!important}.text-action{color:#ae7946!important}
+.primary-button,.dl-add-button{background:var(--lumora-terracotta)!important;color:#fff!important;border-radius:999px!important}.primary-button:hover,.dl-add-button:hover{background:#b97d43!important}
+input,textarea,select{background-color:#fff!important;color:var(--lumora-ink)!important;border-color:#e9e2d8!important}input::placeholder,textarea::placeholder{color:#aaa195!important}.empty-module-icon{background:#f5eee4!important;color:var(--lumora-terracotta)!important}
+.mobile-bottom-nav,.mobile-menu-button,.mobile-overlay{display:none!important}
+@media(max-width:1180px){.lumora-header-inner{gap:10px}.lumora-saved-state{display:none}.lumora-nav-link{padding:0 8px;font-size:10px}}
+@media(max-width:900px){.lumora-header-inner{min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:7px}.lumora-primary-nav{order:3;flex-basis:100%;width:100%;padding-bottom:2px}.lumora-header-tools{margin-left:auto}.lumora-header-date span{display:none}.main-area{min-height:calc(100vh - 104px);padding-top:19px!important}}
+@media(max-width:600px){.lumora-header-inner{padding-left:12px;padding-right:12px}.lumora-brand-word{font-size:17px}.lumora-profile-chip>span:last-child{display:none}.lumora-nav-link{min-height:32px;padding:0 9px;font-size:10px}.topbar{align-items:flex-start}.page-heading{font-size:30px!important}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.card,.section-card{padding:16px!important}.section-grid,.bottom-grid{grid-template-columns:1fr!important;gap:14px!important}}
