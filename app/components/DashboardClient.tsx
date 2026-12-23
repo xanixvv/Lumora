@@ -711,7 +711,7 @@ useEffect(() => {
 
           <div className="brand-details">
             <span className="brand-name">
-              lifeOS<span>.</span>
+              Lumora<span>.</span>
             </span>
             <span className="brand-caption">
               PERSONAL COMMAND CENTRE

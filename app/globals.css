@@ -1,5 +1,5 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
 
 @import "tailwindcss";
 
@@ -28,7 +28,7 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -102,7 +102,7 @@ a {
 }
 
 .brand-name {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 23px;
   font-weight: 700;
   letter-spacing: -1px;
@@ -195,7 +195,7 @@ a {
 }
 
 .page-heading {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(27px, 3vw, 35px);
   letter-spacing: -1.2px;
   font-weight: 600;
@@ -256,7 +256,7 @@ a {
 }
 
 .welcome-banner h2 {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 25px;
   margin: 0 0 8px;
   letter-spacing: -0.6px;
@@ -321,7 +321,7 @@ a {
 }
 
 .stat-value {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 26px;
   font-weight: 600;
   letter-spacing: -0.7px;
@@ -362,7 +362,7 @@ a {
 }
 
 .section-title {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 16px;
   font-weight: 600;
   margin: 0;
@@ -733,7 +733,7 @@ a {
 }
 
 .brand-name {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 25px;
   font-weight: 700;
   letter-spacing: -1.4px;
@@ -875,7 +875,7 @@ a {
   max-width: 185px;
   margin: 12px 0 3px;
   color: #c0c7d2;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 13px;
   line-height: 1.65;
 }
@@ -900,7 +900,7 @@ a {
   border: 1px solid rgba(168,199,250,0.18);
   background: linear-gradient(135deg, #34445d, #202b3c);
   color: #d2e1fa;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
 }
 
 .profile-details {
@@ -999,7 +999,7 @@ a {
 
 .dl-intro h2 {
   margin: 13px 0 7px;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(22px, 3vw, 30px);
   letter-spacing: -1px;
   color: #f4f5f8;
@@ -1024,7 +1024,7 @@ a {
 }
 
 .dl-date-card strong {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 39px;
   line-height: 1.2;
   color: #dce8fa;
@@ -1089,7 +1089,7 @@ a {
 
 .dl-summary-card strong {
   color: #f4f5f8;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 27px;
 }
 
@@ -1117,7 +1117,7 @@ a {
 .dl-tasks-header h3 {
   margin: 10px 0 5px;
   color: #eef0f5;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 17px;
   letter-spacing: -.3px;
 }
@@ -1131,7 +1131,7 @@ a {
 
 .dl-progress-number {
   color: #a8c7fa;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 30px;
   font-weight: 700;
 }
@@ -1518,7 +1518,7 @@ a {
 .habits-hero h2 {
   margin: 14px 0 8px;
   color: #f4f5f8;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(23px, 3vw, 31px);
   letter-spacing: -1px;
 }
@@ -1595,7 +1595,7 @@ a {
 
 .habits-stat-card strong {
   color: #f4f5f8;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 27px;
 }
 
@@ -1623,7 +1623,7 @@ a {
 .habits-list-heading h3 {
   margin: 9px 0 5px;
   color: #eef0f5;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 17px;
 }
 
@@ -1636,7 +1636,7 @@ a {
 
 .habits-progress-top > strong {
   color: #8dd9b0;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 30px;
 }
 
@@ -1998,7 +1998,7 @@ a {
 .fitness-hero h2 {
   margin: 14px 0 8px;
   color: #f4f5f8;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(23px, 3vw, 31px);
   letter-spacing: -1px;
 }
@@ -2080,7 +2080,7 @@ a {
 
 .fitness-stat-card strong {
   color: #f4f5f8;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 25px;
 }
 
@@ -2109,7 +2109,7 @@ a {
 .fitness-activity-heading h3 {
   margin: 10px 0 5px;
   color: #eef0f5;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 17px;
 }
 
@@ -2164,7 +2164,7 @@ a {
 .fitness-weight-value {
   margin-top: 7px;
   color: #f4f5f8;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 34px;
   font-weight: 700;
 }
@@ -2172,7 +2172,7 @@ a {
 .fitness-weight-value small {
   margin-left: 5px;
   color: #8490a2;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 12px;
   font-weight: 400;
 }
@@ -3176,7 +3176,7 @@ a {
 .finance-hero h1 {
   margin: 13px 0 8px;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(30px, 4vw, 39px);
   font-weight: 600;
   letter-spacing: -1.7px;
@@ -3307,7 +3307,7 @@ a {
 .finance-stat-card > strong {
   display: block;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(21px, 2.5vw, 28px);
   font-weight: 600;
   letter-spacing: -0.7px;
@@ -3353,7 +3353,7 @@ a {
 .finance-transactions-heading h2 {
   margin: 7px 0 0;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 18px;
   font-weight: 600;
 }
@@ -3389,7 +3389,7 @@ a {
 
 .budget-amount-row strong {
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 22px;
   font-weight: 600;
 }
@@ -3401,7 +3401,7 @@ a {
   align-items: center;
   justify-content: flex-end;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 19px;
   font-weight: 600;
 }
@@ -3413,7 +3413,7 @@ a {
   outline: none;
   background: transparent;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 19px;
   font-weight: 600;
   text-align: right;
@@ -3663,7 +3663,7 @@ a {
 .finance-modal-heading h2 {
   margin: 8px 0 0;
   color: #f4f5f8;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 22px;
   font-weight: 600;
 }
@@ -3706,7 +3706,7 @@ a {
   outline: none;
   background: #121721;
   color: #f4f5f8;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 11px;
   color-scheme: dark;
 }
@@ -3849,7 +3849,7 @@ a {
 .analytics-hero h1 {
   margin: 13px 0 8px;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(30px, 4vw, 39px);
   font-weight: 600;
   letter-spacing: -1.7px;
@@ -3975,7 +3975,7 @@ a {
 .analytics-big-number {
   overflow: hidden;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(22px, 2.5vw, 28px);
   font-weight: 600;
   letter-spacing: -0.8px;
@@ -4035,7 +4035,7 @@ a {
 .analytics-panel-heading h2 {
   margin: 7px 0 5px;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 18px;
   font-weight: 600;
 }
@@ -4056,7 +4056,7 @@ a {
 
 .analytics-average strong {
   color: var(--accent);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 23px;
 }
 
@@ -4236,7 +4236,7 @@ a {
 
 .finance-analytics-total strong {
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 25px;
   font-weight: 600;
 }
@@ -4358,7 +4358,7 @@ a {
 
 .analytics-bottom-note strong {
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 12px;
 }
 
@@ -4435,7 +4435,7 @@ a {
 .notes-hero h1 {
   margin: 13px 0 8px;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(30px, 4vw, 39px);
   font-weight: 600;
   letter-spacing: -1.7px;
@@ -4528,7 +4528,7 @@ a {
 
 .notes-stats > div > strong {
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 22px;
 }
 
@@ -4642,7 +4642,7 @@ a {
 .notes-library-top h2 {
   margin: 0 0 5px;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 18px;
   font-weight: 600;
 }
@@ -4767,7 +4767,7 @@ a {
   overflow: hidden;
   margin: 17px 0 8px;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 15px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -4828,7 +4828,7 @@ a {
 .notes-empty h3 {
   margin: 16px 0 6px;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 16px;
 }
 
@@ -4979,7 +4979,7 @@ a {
   outline: 0;
   background: transparent;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(24px, 4vw, 35px);
   font-weight: 600;
   letter-spacing: -1px;
@@ -5063,7 +5063,7 @@ a {
   outline: 0;
   background: transparent;
   color: var(--foreground);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 13px;
   line-height: 2;
 }
@@ -5170,7 +5170,7 @@ a {
 .settings-hero h1 {
   margin: 13px 0 8px;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(30px, 4vw, 39px);
   font-weight: 600;
   letter-spacing: -1.7px;
@@ -5359,7 +5359,7 @@ a {
 .settings-content-heading h2 {
   margin: 7px 0 0;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 19px;
   font-weight: 600;
 }
@@ -5412,7 +5412,7 @@ a {
   border-radius: 13px;
   background: linear-gradient(135deg, #34445d, #202b3c);
   color: #d2e1fa;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 20px;
   font-weight: 600;
 }
@@ -5804,7 +5804,7 @@ a {
 .settings-about-brand h3 {
   margin: 0;
   color: var(--foreground);
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: 24px;
   letter-spacing: -1.3px;
 }
@@ -7139,7 +7139,7 @@ select {
 .settings-hero h1 {
   margin: 10px 0 8px !important;
   color: #f6f3fa !important;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-nunito), sans-serif;
   font-size: clamp(30px, 4vw, 39px);
   font-weight: 600;
   letter-spacing: -1.7px;
@@ -11697,3 +11697,39 @@ select:focus-visible {
     min-height: 40px;
   }
 }
+
+
+/* LUMORA — HORIZONTAL HEADER / LAVENDER EDITORIAL THEME */
+:root{--background:#f4f0f8!important;--surface:rgba(255,255,255,.76)!important;--surface-hover:#eee8f5!important;--border:rgba(94,75,119,.13)!important;--foreground:#30263d!important;--muted:#857b91!important;--accent:#9278b5!important;--green:#829b88!important;--orange:#c99c70!important;--red:#bd7890!important}
+html,body{background:#f4f0f8!important;color:#30263d!important;font-family:var(--font-dm-sans),sans-serif!important}
+body{background-image:radial-gradient(ellipse at 75% 0%,rgba(208,194,226,.32),transparent 38%)!important}
+.app-shell{min-height:100vh}
+.sidebar{position:sticky!important;inset:0 0 auto 0!important;width:100%!important;height:86px!important;min-height:86px!important;padding:12px clamp(18px,4vw,64px)!important;margin:0!important;flex-direction:row!important;align-items:center!important;gap:clamp(14px,2.2vw,38px)!important;background:rgba(250,247,252,.84)!important;border:0!important;border-bottom:1px solid rgba(94,75,119,.12)!important;box-shadow:0 8px 32px rgba(66,48,84,.045)!important;backdrop-filter:blur(24px) saturate(150%)!important;z-index:50!important}
+.brand{flex:0 0 auto!important;margin:0!important;padding:0!important;gap:12px!important}
+.brand-icon{width:43px!important;height:43px!important;border-radius:15px!important;color:white!important;background:linear-gradient(145deg,#b9a5d3,#8068a6)!important;box-shadow:0 7px 18px rgba(128,104,166,.22)!important}
+.brand-name{font-family:var(--font-nunito),sans-serif!important;font-size:25px!important;font-weight:900!important;letter-spacing:-1.2px!important;color:#352941!important}
+.brand-name span{color:#9a80bb!important}.brand-caption{color:#93889e!important;letter-spacing:1.35px!important}
+.nav-label,.nav-preferences>.nav-label,.sidebar-quote,.sidebar-close{display:none!important}
+.nav-list{flex:1 1 auto!important;min-width:0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:3px!important;overflow-x:auto!important;scrollbar-width:none!important}
+.nav-list::-webkit-scrollbar{display:none!important}
+.nav-item{width:auto!important;flex:0 0 auto!important;padding:11px 12px!important;gap:8px!important;border-radius:13px!important;color:#776d83!important;font-family:var(--font-dm-sans),sans-serif!important;font-size:12px!important;font-weight:600!important;white-space:nowrap!important}
+.nav-item:hover{background:rgba(151,127,184,.09)!important;color:#5e4a78!important}.nav-item.active{color:#735b95!important;background:rgba(151,127,184,.14)!important}
+.nav-preferences{flex:0 0 auto!important;margin:0!important}.nav-preferences .nav-item{padding-inline:12px!important}
+.sidebar-bottom{flex:0 0 auto!important;margin:0!important}
+.profile-card{padding:0 0 0 12px!important;border:0!important;gap:10px!important;min-width:0!important}
+.avatar{background:#e7deef!important;color:#725a91!important}.profile-name{color:#41364d!important;font-weight:700!important}.profile-status{color:#93899c!important}
+.main-area{margin-left:0!important;width:100%!important;max-width:none!important;padding:32px clamp(18px,4vw,64px) 64px!important}
+.mobile-bottom-nav,.mobile-overlay,.mobile-menu-button{display:none!important}
+.topbar{margin-bottom:30px!important}.page-eyebrow{color:#94899e!important;font-family:var(--font-dm-mono),monospace!important;font-size:10px!important;letter-spacing:1.8px!important}
+.page-heading{font-family:var(--font-nunito),sans-serif!important;font-weight:900!important;letter-spacing:-1.8px!important;color:#30263d!important;font-size:clamp(34px,4vw,52px)!important}
+.page-subtitle{color:#8c8297!important;font-size:14px!important}
+.welcome-banner{background:linear-gradient(120deg,#e9e1f1 0%,#f8f4fa 58%,#eee8f5 100%)!important;border:1px solid rgba(132,108,163,.13)!important;border-radius:25px!important;box-shadow:0 16px 42px rgba(74,54,94,.055)!important}
+.welcome-banner h2{color:#352941!important;font-family:var(--font-nunito),sans-serif!important;font-weight:900!important;font-size:clamp(27px,3vw,39px)!important;letter-spacing:-1.3px!important}
+.welcome-banner h2 em,.script-accent{font-family:var(--font-playfair),serif!important;font-style:italic!important;font-weight:500!important}
+.welcome-banner p{color:#6f647b!important}.welcome-tag{color:#8b6ba8!important}.welcome-decoration{color:rgba(139,107,168,.16)!important}
+.card,.section-card{background:rgba(255,255,255,.76)!important;border:1px solid rgba(94,75,119,.10)!important;box-shadow:0 12px 30px rgba(66,48,84,.045)!important;border-radius:20px!important}
+.stat-value,.section-title,.card h3{color:#382d45!important;font-family:var(--font-nunito),sans-serif!important;font-weight:900!important}
+.stat-label,.section-description{color:#82788d!important}.stat-note{color:#819482!important}
+.icon-button,.date-chip{color:#77668c!important;background:rgba(255,255,255,.68)!important;border-color:rgba(94,75,119,.13)!important}
+@media(max-width:1050px){.sidebar{gap:12px!important;padding-inline:18px!important}.brand-caption{display:none!important}.nav-item{padding:10px!important}.nav-item span{display:none!important}}
+@media(max-width:760px){.sidebar{height:auto!important;min-height:68px!important;padding:10px 15px!important;gap:10px!important}.brand-name{font-size:22px!important}.nav-list{justify-content:flex-end!important}.nav-item{padding:10px!important}.nav-item span{display:none!important}.nav-preferences,.sidebar-bottom{display:none!important}.main-area{padding:25px 16px 45px!important}.topbar{align-items:flex-start!important;gap:14px!important}.header-actions .date-chip{display:none!important}.page-heading{font-size:34px!important}}
