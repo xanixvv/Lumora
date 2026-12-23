@@ -153,7 +153,7 @@ export default function NotificationPermission() {
         </p>
 
         {error && (
-          <p style={{ color: "#e87979" }}>
+          <p style={{ color: "var(--green)" }}>
             {error}
           </p>
         )}

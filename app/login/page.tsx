@@ -23,7 +23,7 @@ async function LoginContent({ searchParams }: LoginPageProps) {
         <span className="auth-brand-icon">
           <Sparkles size={19} />
         </span>
-        <span>LifeOS</span>
+        <span>Lumora</span>
       </Link>
 
       <section className="auth-card">

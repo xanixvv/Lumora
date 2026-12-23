@@ -490,32 +490,31 @@ export default function Goals() {
       paddingBottom: 35,
     },
     card: {
-      background:
-        "linear-gradient(145deg, rgba(35,22,30,.88), rgba(17,16,21,.96))",
-      border: "1px solid rgba(190,115,140,.13)",
+      background: "var(--card)",
+      border: "1px solid var(--line)",
       borderRadius: 19,
       padding: 21,
-      boxShadow: "0 12px 35px rgba(0,0,0,.15)",
+      boxShadow: "none",
     },
     muted: {
-      color: "#938b98",
+      color: "var(--muted)",
       fontSize: 12,
     },
     input: {
       width: "100%",
-      background: "rgba(255,255,255,.035)",
-      border: "1px solid rgba(190,130,150,.17)",
+      background: "var(--soft)",
+      border: "1px solid var(--line)",
       borderRadius: 10,
       padding: "11px 12px",
-      color: "#f5edf1",
+      color: "var(--ink)",
       outline: "none",
       fontSize: 13,
       boxSizing: "border-box" as const,
     },
     button: {
-      border: "1px solid rgba(205,125,150,.22)",
-      background: "rgba(155,65,95,.15)",
-      color: "#e8b1c1",
+      border: "1px solid var(--line)",
+      background: "var(--soft)",
+      color: "var(--ink)",
       borderRadius: 10,
       padding: "10px 14px",
       fontSize: 12,
@@ -546,7 +545,7 @@ export default function Goals() {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              color: "#d18ba2",
+              color: "var(--muted)",
               fontSize: 10,
               letterSpacing: 2,
               fontWeight: 700,
@@ -561,7 +560,7 @@ export default function Goals() {
             style={{
               fontSize: 25,
               fontWeight: 700,
-              color: "#f6edf1",
+              color: "var(--ink)",
               margin: 0,
               fontFamily: "Outfit, sans-serif",
             }}
@@ -586,9 +585,9 @@ export default function Goals() {
           style={{
             padding: "12px 15px",
             borderRadius: 11,
-            background: "rgba(190,65,90,.12)",
-            border: "1px solid rgba(190,90,110,.18)",
-            color: "#e9a3b2",
+            background: "var(--soft)",
+            border: "1px solid var(--line)",
+            color: "var(--green)",
             fontSize: 12,
           }}
         >
@@ -609,25 +608,25 @@ export default function Goals() {
             label: "Active goals",
             value: activeCount,
             icon: Target,
-            color: "#d58ba0",
+            color: "var(--green)",
           },
           {
             label: "Completed",
             value: completedCount,
             icon: Trophy,
-            color: "#c6a5bd",
+            color: "var(--muted)",
           },
           {
             label: "On pause",
             value: pausedCount,
             icon: Pause,
-            color: "#a69bb9",
+            color: "var(--muted)",
           },
           {
             label: "Overdue",
             value: overdueCount,
             icon: Clock3,
-            color: "#e18b91",
+            color: "var(--green)",
           },
         ].map((item) => {
           const Icon = item.icon;
@@ -654,7 +653,7 @@ export default function Goals() {
 
               <div
                 style={{
-                  color: "#f5edf1",
+                  color: "var(--ink)",
                   fontSize: 27,
                   fontWeight: 700,
                   marginTop: 13,
@@ -683,12 +682,12 @@ export default function Goals() {
                 display: "flex",
                 alignItems: "center",
                 gap: 8,
-                color: "#f2e8ed",
+                color: "var(--ink)",
                 fontSize: 14,
                 fontWeight: 650,
               }}
             >
-              <Sparkles size={16} color="#d58ba0" />
+              <Sparkles size={16} color="var(--green)" />
               Overall goal progress
             </div>
             <p style={{ ...styles.muted, marginTop: 6 }}>
@@ -698,7 +697,7 @@ export default function Goals() {
 
           <span
             style={{
-              color: "#e2a2b5",
+              color: "var(--green)",
               fontSize: 25,
               fontWeight: 750,
             }}
@@ -710,7 +709,7 @@ export default function Goals() {
         <div
           style={{
             height: 9,
-            background: "rgba(255,255,255,.06)",
+            background: "var(--soft)",
             borderRadius: 20,
             overflow: "hidden",
             marginTop: 19,
@@ -720,9 +719,9 @@ export default function Goals() {
             style={{
               height: "100%",
               width: `${overallProgress}%`,
-              background: "linear-gradient(90deg, #713149, #d58ba0)",
+              background: "var(--green)",
               borderRadius: 20,
-              boxShadow: "0 0 15px rgba(190,90,125,.25)",
+              boxShadow: "none",
               transition: "width .35s ease",
             }}
           />
@@ -748,7 +747,7 @@ export default function Goals() {
         >
           <Search
             size={15}
-            color="#958b96"
+            color="var(--muted)"
             style={{
               position: "absolute",
               left: 12,
@@ -779,13 +778,13 @@ export default function Goals() {
                 border: "1px solid",
                 borderColor:
                   filter === item
-                    ? "rgba(207,125,151,.4)"
-                    : "rgba(190,130,150,.12)",
+                    ? "var(--sage)"
+                    : "transparent",
                 background:
                   filter === item
-                    ? "rgba(155,65,95,.2)"
-                    : "rgba(255,255,255,.025)",
-                color: filter === item ? "#e9b0c0" : "#9b929e",
+                    ? "var(--sage)"
+                    : "transparent",
+                color: filter === item ? "var(--ink)" : "var(--muted)",
                 borderRadius: 9,
                 padding: "8px 12px",
                 fontSize: 11,
@@ -808,7 +807,7 @@ export default function Goals() {
             alignItems: "center",
             justifyContent: "center",
             gap: 10,
-            color: "#b9a5af",
+            color: "var(--muted)",
             fontSize: 13,
           }}
         >
@@ -828,18 +827,18 @@ export default function Goals() {
               width: 54,
               height: 54,
               borderRadius: 17,
-              background: "rgba(155,65,95,.13)",
+              background: "var(--soft)",
               display: "grid",
               placeItems: "center",
               margin: "0 auto 16px",
             }}
           >
-            <Target size={25} color="#d58ba0" />
+            <Target size={25} color="var(--green)" />
           </div>
 
           <h3
             style={{
-              color: "#f0e7ec",
+              color: "var(--ink)",
               fontSize: 17,
               margin: 0,
             }}
@@ -911,8 +910,8 @@ export default function Goals() {
                           flexShrink: 0,
                           display: "grid",
                           placeItems: "center",
-                          background: "rgba(155,65,95,.13)",
-                          border: "1px solid rgba(200,120,145,.12)",
+                          background: "var(--soft)",
+                          border: "1px solid var(--line)",
                           borderRadius: 13,
                           fontSize: 20,
                         }}
@@ -923,7 +922,7 @@ export default function Goals() {
                       <div style={{ minWidth: 0 }}>
                         <h3
                           style={{
-                            color: "#f4edf1",
+                            color: "var(--ink)",
                             fontSize: 15,
                             fontWeight: 650,
                             margin: "1px 0 6px",
@@ -943,9 +942,9 @@ export default function Goals() {
                         >
                           <span
                             style={{
-                              color: "#c99aac",
+                              color: "var(--muted)",
                               fontSize: 10,
-                              background: "rgba(155,65,95,.12)",
+                              background: "var(--soft)",
                               padding: "4px 8px",
                               borderRadius: 6,
                             }}
@@ -957,10 +956,10 @@ export default function Goals() {
                             style={{
                               color:
                                 goal.status === "completed"
-                                  ? "#9ac5a9"
+                                  ? "var(--green)"
                                   : goal.status === "paused"
-                                  ? "#b5a8c5"
-                                  : "#d6a0b2",
+                                  ? "var(--muted)"
+                                  : "var(--muted)",
                               fontSize: 10,
                               textTransform: "capitalize",
                             }}
@@ -998,7 +997,7 @@ export default function Goals() {
                           ...styles.button,
                           padding: 8,
                           background: "transparent",
-                          color: "#d18b9b",
+                          color: "var(--muted)",
                         }}
                       >
                         <Trash2 size={14} />
@@ -1027,7 +1026,7 @@ export default function Goals() {
                   {goal.description && (
                     <p
                       style={{
-                        color: "#a69ca7",
+                        color: "var(--muted)",
                         fontSize: 12,
                         lineHeight: 1.65,
                         margin: "14px 0 0 56px",
@@ -1048,7 +1047,7 @@ export default function Goals() {
                   >
                     <span
                       style={{
-                        color: "#a99da8",
+                        color: "var(--muted)",
                         fontSize: 11,
                       }}
                     >
@@ -1057,7 +1056,7 @@ export default function Goals() {
 
                     <span
                       style={{
-                        color: "#e0a4b7",
+                        color: "var(--green)",
                         fontSize: 13,
                         fontWeight: 700,
                       }}
@@ -1070,7 +1069,7 @@ export default function Goals() {
                     style={{
                       height: 7,
                       borderRadius: 20,
-                      background: "rgba(255,255,255,.055)",
+                      background: "var(--soft)",
                       overflow: "hidden",
                       marginTop: 9,
                     }}
@@ -1079,8 +1078,7 @@ export default function Goals() {
                       style={{
                         height: "100%",
                         width: `${goalProgress}%`,
-                        background:
-                          "linear-gradient(90deg, #713149, #d58ba0)",
+                        background: "var(--green)",
                         borderRadius: 20,
                         transition: "width .3s ease",
                       }}
@@ -1102,7 +1100,7 @@ export default function Goals() {
                         display: "flex",
                         gap: 7,
                         alignItems: "center",
-                        color: "#958b97",
+                        color: "var(--muted)",
                         fontSize: 11,
                       }}
                     >
@@ -1115,10 +1113,10 @@ export default function Goals() {
                             style={{
                               color:
                                 daysRemaining < 0
-                                  ? "#e18b91"
+                                  ? "var(--green)"
                                   : daysRemaining <= 7
-                                  ? "#dfb17f"
-                                  : "#9c929e",
+                                  ? "var(--muted)"
+                                  : "var(--muted)",
                             }}
                           >
                             ·{" "}
@@ -1136,7 +1134,7 @@ export default function Goals() {
                         display: "flex",
                         gap: 6,
                         alignItems: "center",
-                        color: "#9c929e",
+                        color: "var(--muted)",
                         fontSize: 11,
                       }}
                     >
@@ -1153,7 +1151,7 @@ export default function Goals() {
                       flexWrap: "wrap",
                       marginTop: 17,
                       paddingTop: 14,
-                      borderTop: "1px solid rgba(190,130,150,.09)",
+                      borderTop: "1px solid var(--line)",
                     }}
                   >
                     {goal.status !== "active" && (
@@ -1190,9 +1188,9 @@ export default function Goals() {
                           ...styles.button,
                           padding: "7px 10px",
                           fontSize: 10,
-                          background: "rgba(80,130,100,.10)",
-                          borderColor: "rgba(110,165,130,.2)",
-                          color: "#a9d0b5",
+                          background: "var(--soft)",
+                          borderColor: "var(--line)",
+                          color: "var(--green)",
                         }}
                         onClick={() => changeGoalStatus(goal, "completed")}
                       >
@@ -1222,8 +1220,8 @@ export default function Goals() {
                   <div
                     style={{
                       padding: "18px 20px 20px",
-                      background: "rgba(0,0,0,.15)",
-                      borderTop: "1px solid rgba(190,130,150,.11)",
+                      background: "var(--soft)",
+                      borderTop: "1px solid var(--line)",
                     }}
                   >
                     <div
@@ -1232,12 +1230,12 @@ export default function Goals() {
                         alignItems: "center",
                         gap: 8,
                         marginBottom: 15,
-                        color: "#e8dce3",
+                        color: "var(--ink)",
                         fontSize: 12,
                         fontWeight: 650,
                       }}
                     >
-                      <Flag size={14} color="#d58ba0" />
+                      <Flag size={14} color="var(--green)" />
                       Milestones
                     </div>
 
@@ -1261,8 +1259,8 @@ export default function Goals() {
                               gap: 10,
                               padding: "10px 11px",
                               borderRadius: 10,
-                              background: "rgba(255,255,255,.025)",
-                              border: "1px solid rgba(190,130,150,.07)",
+                              background: "var(--soft)",
+                              border: "1px solid var(--line)",
                             }}
                           >
                             <button
@@ -1275,8 +1273,8 @@ export default function Goals() {
                                 border: 0,
                                 background: "transparent",
                                 color: milestone.is_completed
-                                  ? "#a8c9b0"
-                                  : "#8f8290",
+                                  ? "var(--muted)"
+                                  : "var(--muted)",
                                 cursor: "pointer",
                               }}
                               aria-label={`Toggle ${milestone.title}`}
@@ -1292,8 +1290,8 @@ export default function Goals() {
                               style={{
                                 flex: 1,
                                 color: milestone.is_completed
-                                  ? "#8e9a91"
-                                  : "#d6cbd2",
+                                  ? "var(--muted)"
+                                  : "var(--ink)",
                                 fontSize: 12,
                                 textDecoration: milestone.is_completed
                                   ? "line-through"
@@ -1310,7 +1308,7 @@ export default function Goals() {
                               style={{
                                 border: 0,
                                 background: "transparent",
-                                color: "#887b86",
+                                color: "var(--muted)",
                                 padding: 4,
                                 cursor: "pointer",
                               }}
@@ -1362,7 +1360,7 @@ export default function Goals() {
 
                     <p
                       style={{
-                        color: "#807782",
+                        color: "var(--muted)",
                         fontSize: 10,
                         margin: "10px 0 0",
                       }}
@@ -1391,7 +1389,7 @@ export default function Goals() {
             position: "fixed",
             inset: 0,
             zIndex: 1000,
-            background: "rgba(0,0,0,.72)",
+            background: "var(--card)",
             backdropFilter: "blur(9px)",
             display: "flex",
             alignItems: "center",
@@ -1405,12 +1403,11 @@ export default function Goals() {
               maxWidth: 490,
               maxHeight: "90vh",
               overflowY: "auto",
-              background:
-                "linear-gradient(145deg, #251923, #131116 75%)",
-              border: "1px solid rgba(205,125,150,.2)",
+              background: "var(--card)",
+              border: "1px solid var(--line)",
               borderRadius: 19,
               padding: 23,
-              boxShadow: "0 25px 90px rgba(0,0,0,.55)",
+              boxShadow: "none",
             }}
           >
             <div
@@ -1424,7 +1421,7 @@ export default function Goals() {
               <div>
                 <h3
                   style={{
-                    color: "#f4eaf0",
+                    color: "var(--ink)",
                     fontSize: 19,
                     margin: 0,
                   }}
@@ -1444,8 +1441,8 @@ export default function Goals() {
                 }}
                 style={{
                   border: 0,
-                  background: "rgba(255,255,255,.05)",
-                  color: "#bbaeb8",
+                  background: "var(--soft)",
+                  color: "var(--muted)",
                   borderRadius: 9,
                   padding: 8,
                   cursor: "pointer",
@@ -1539,7 +1536,7 @@ export default function Goals() {
                     }
                     style={{
                       width: "100%",
-                      accentColor: "#c77b91",
+                      accentColor: "var(--muted)",
                     }}
                   />
                 </label>
@@ -1548,7 +1545,7 @@ export default function Goals() {
               {editingGoal && editingGoal.milestones.length > 0 && (
                 <p
                   style={{
-                    color: "#a99aa5",
+                    color: "var(--muted)",
                     fontSize: 11,
                     lineHeight: 1.6,
                     margin: 0,
@@ -1567,10 +1564,9 @@ export default function Goals() {
                   width: "100%",
                   padding: 13,
                   marginTop: 5,
-                  background:
-                    "linear-gradient(100deg, #713149, #a65070)",
-                  border: "1px solid rgba(220,150,175,.2)",
-                  color: "#fff0f5",
+                  background: "var(--green)",
+                  border: "1px solid var(--line)",
+                  color: "var(--ink)",
                   opacity: saving || !title.trim() ? 0.6 : 1,
                 }}
               >

@@ -54,11 +54,11 @@ const categories: {
   icon: typeof Folder;
   color: string;
 }[] = [
-  { name: "Personal", icon: Heart, color: "#f18e96" },
-  { name: "Work", icon: BriefcaseBusiness, color: "#a8c7fa" },
-  { name: "Ideas", icon: Lightbulb, color: "#f4bd83" },
-  { name: "Learning", icon: BookOpen, color: "#8dd9b0" },
-  { name: "Journal", icon: FileText, color: "#c5a6ef" },
+  { name: "Personal", icon: Heart, color: "var(--green)" },
+  { name: "Work", icon: BriefcaseBusiness, color: "var(--ink)" },
+  { name: "Ideas", icon: Lightbulb, color: "var(--muted)" },
+  { name: "Learning", icon: BookOpen, color: "var(--green)" },
+  { name: "Journal", icon: FileText, color: "var(--green)" },
 ];
 
 const noteColors = [

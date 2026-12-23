@@ -152,9 +152,9 @@ function PanelHeading({
 function LineChart({
   values,
   labels,
-  color = "#c18a9d",
+  color = "var(--muted)",
   secondary,
-  secondaryColor = "#8f82c9",
+  secondaryColor = "var(--green)",
 }: {
   values: number[];
   labels: string[];
@@ -197,7 +197,7 @@ function LineChart({
               x2={width - pad}
               y1={y}
               y2={y}
-              stroke="rgba(255,255,255,0.09)"
+              stroke="var(--muted)"
               strokeDasharray="4 6"
             />
           );
@@ -237,7 +237,7 @@ function LineChart({
               cy={y}
               r="4"
               fill={color}
-              stroke="#17151a"
+              stroke="var(--card)"
               strokeWidth="2"
             >
               <title>{`${labels[index]}: ${value}`}</title>
@@ -267,7 +267,7 @@ function LineChart({
 function BarChart({
   values,
   labels,
-  color = "#bd899c",
+  color = "var(--muted)",
 }: {
   values: number[];
   labels: string[];
@@ -355,7 +355,7 @@ function DonutChart({
             width: 108,
             height: 108,
             borderRadius: "50%",
-            background: "#17151a",
+            background: "var(--card)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -479,7 +479,7 @@ function RadarChart({
             return `${point.x},${point.y}`;
           }).join(" ")}
           fill="none"
-          stroke="rgba(255,255,255,0.12)"
+          stroke="var(--muted)"
         />
       ))}
 
@@ -492,7 +492,7 @@ function RadarChart({
               y1={center}
               x2={point.x}
               y2={point.y}
-              stroke="rgba(255,255,255,0.12)"
+              stroke="var(--muted)"
             />
             <text
               x={point.x}
@@ -510,8 +510,8 @@ function RadarChart({
 
       <polygon
         points={polygon}
-        fill="rgba(185,138,157,0.24)"
-        stroke="#c18a9d"
+        fill="var(--muted)"
+        stroke="var(--muted)"
         strokeWidth="2.5"
       />
     </svg>
@@ -982,7 +982,7 @@ export default function Analytics() {
                   <LineChart
                     values={productivityValues}
                     labels={labels}
-                    color="#c18a9d"
+                    color="var(--muted)"
                   />
                   <p style={{ fontSize: 12, opacity: 0.65, marginTop: 15 }}>
                     {completedTasksLabel(currentCompletedTasks)} during this period.
@@ -1041,7 +1041,7 @@ export default function Analytics() {
                       <p style={{ fontSize: 11, opacity: 0.65 }}>Calories</p>
                     </div>
                   </div>
-                  <BarChart values={fitnessValues} labels={labels} color="#d5a16f" />
+                  <BarChart values={fitnessValues} labels={labels} color="var(--muted)" />
                 </Panel>
               </div>
 
@@ -1131,7 +1131,7 @@ export default function Analytics() {
                               className="habit-analytics-fill"
                               style={{
                                 width: `${habit.percentage}%`,
-                                background: "#b98a9d",
+                                background: "var(--card)",
                               }}
                             />
                           </div>
@@ -1166,7 +1166,7 @@ export default function Analytics() {
                     description="How often you've been active."
                     icon={<Dumbbell size={18} />}
                   />
-                  <BarChart values={fitnessValues} labels={labels} color="#d5a16f" />
+                  <BarChart values={fitnessValues} labels={labels} color="var(--muted)" />
                 </Panel>
                 <Panel>
                   <PanelHeading
@@ -1192,7 +1192,7 @@ export default function Analytics() {
                         .reduce((sum, item) => sum + Number(item.duration || 0), 0)
                     )}
                     labels={labels}
-                    color="#d5a16f"
+                    color="var(--muted)"
                   />
                 </Panel>
               </div>
@@ -1262,17 +1262,17 @@ export default function Analytics() {
                   />
                   <div style={{ display: "grid", gap: 20 }}>
                     {[
-                      { label: "Current income", value: totalIncome, color: "#8dd9b0" },
-                      { label: "Current expenses", value: totalExpenses, color: "#c18a9d" },
-                      { label: "Previous income", value: previousIncome, color: "#638d77" },
-                      { label: "Previous expenses", value: previousExpenses, color: "#916576" },
+                      { label: "Current income", value: totalIncome, color: "var(--green)" },
+                      { label: "Current expenses", value: totalExpenses, color: "var(--muted)" },
+                      { label: "Previous income", value: previousIncome, color: "var(--muted)" },
+                      { label: "Previous expenses", value: previousExpenses, color: "var(--muted)" },
                     ].map((item) => (
                       <div key={item.label}>
                         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, marginBottom: 7 }}>
                           <span>{item.label}</span>
                           <strong>{formatCurrency(item.value)}</strong>
                         </div>
-                        <div style={{ height: 8, background: "rgba(255,255,255,.06)", borderRadius: 10, overflow: "hidden" }}>
+                        <div style={{ height: 8, background: "var(--soft)", borderRadius: 10, overflow: "hidden" }}>
                           <div
                             style={{
                               width: `${Math.min(100, item.value / Math.max(totalIncome, totalExpenses, previousIncome, previousExpenses, 1) * 100)}%`,
@@ -1331,8 +1331,8 @@ export default function Analytics() {
                           <strong>{item.label}</strong>
                           <span>{Math.round(item.value)}%</span>
                         </div>
-                        <div style={{ height: 6, background: "rgba(255,255,255,.07)", borderRadius: 10, overflow: "hidden" }}>
-                          <div style={{ width: `${item.value}%`, height: "100%", background: "#b98a9d", borderRadius: 10 }} />
+                        <div style={{ height: 6, background: "var(--soft)", borderRadius: 10, overflow: "hidden" }}>
+                          <div style={{ width: `${item.value}%`, height: "100%", background: "var(--card)", borderRadius: 10 }} />
                         </div>
                         <p style={{ fontSize: 11, opacity: 0.6, marginTop: 5 }}>{item.description}</p>
                       </div>

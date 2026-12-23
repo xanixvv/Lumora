@@ -711,7 +711,7 @@ useEffect(() => {
 
           <div className="brand-details">
             <span className="brand-name">
-              lifeOS<span>.</span>
+              Lumora<span>.</span>
             </span>
             <span className="brand-caption">
               PERSONAL COMMAND CENTRE
@@ -756,7 +756,7 @@ useEffect(() => {
                       width: 5,
                       height: 5,
                       borderRadius: "50%",
-                      background: "#c77b91",
+                      background: "var(--green)",
                     }}
                   />
                 )}
@@ -958,8 +958,8 @@ useEffect(() => {
                   marginBottom: 16,
                   padding: "12px 16px",
                   borderRadius: 12,
-                  background: "rgba(190,75,100,.10)",
-                  color: "#e49aaa",
+                  background: "var(--soft)",
+                  color: "var(--green)",
                   fontSize: 12,
                 }}
               >
@@ -974,7 +974,7 @@ useEffect(() => {
                   <div className="stat-icon">
                     <CheckCircle2 size={19} />
                   </div>
-                  <ArrowUpRight size={16} color="#c77b91" />
+                  <ArrowUpRight size={16} color="var(--muted)" />
                 </div>
 
                 <div className="stat-value">
@@ -992,7 +992,7 @@ useEffect(() => {
                   <div className="stat-icon">
                     <Flame size={19} />
                   </div>
-                  <ArrowUpRight size={16} color="#c77b91" />
+                  <ArrowUpRight size={16} color="var(--muted)" />
                 </div>
 
                 <div className="stat-value">
@@ -1012,7 +1012,7 @@ useEffect(() => {
                   <div className="stat-icon">
                     <Dumbbell size={19} />
                   </div>
-                  <Activity size={16} color="#c77b91" />
+                  <Activity size={16} color="var(--muted)" />
                 </div>
 
                 <div className="stat-value">
@@ -1030,7 +1030,7 @@ useEffect(() => {
                   <div className="stat-icon">
                     <CircleDollarSign size={19} />
                   </div>
-                  <ArrowDownRight size={16} color="#c77b91" />
+                  <ArrowDownRight size={16} color="var(--muted)" />
                 </div>
 
                 <div className="stat-value">
@@ -1072,10 +1072,10 @@ useEffect(() => {
                       marginBottom: 9,
                     }}
                   >
-                    <span style={{ color: "#a0a9b9" }}>
+                    <span style={{ color: "var(--muted)" }}>
                       Daily progress
                     </span>
-                    <span style={{ color: "#d58ba0" }}>
+                    <span style={{ color: "var(--green)" }}>
                       {taskProgress}%
                     </span>
                   </div>
@@ -1151,10 +1151,10 @@ useEffect(() => {
                       marginBottom: 9,
                     }}
                   >
-                    <span style={{ color: "#a0a9b9" }}>
+                    <span style={{ color: "var(--muted)" }}>
                       Habits completed
                     </span>
-                    <span style={{ color: "#d58ba0" }}>
+                    <span style={{ color: "var(--green)" }}>
                       {completedHabits}/{habits.length}
                     </span>
                   </div>
@@ -1164,7 +1164,7 @@ useEffect(() => {
                       className="progress-fill"
                       style={{
                         width: `${habitProgress}%`,
-                        background: "#c77b91",
+                        background: "var(--green)",
                       }}
                     />
                   </div>
@@ -1214,7 +1214,7 @@ useEffect(() => {
                     </div>
                   </div>
 
-                  <TrendingUp size={19} color="#c77b91" />
+                  <TrendingUp size={19} color="var(--muted)" />
                 </div>
 
                 {overviewLoading ? (
@@ -1257,7 +1257,7 @@ useEffect(() => {
                             <span
                               style={{
                                 fontSize: 10,
-                                color: "#b7a0a8",
+                                color: "var(--muted)",
                               }}
                             >
                               {day.completed > 0 ? day.completed : ""}
@@ -1284,7 +1284,7 @@ useEffect(() => {
                             <span
                               style={{
                                 fontSize: 10,
-                                color: "#8f8991",
+                                color: "var(--muted)",
                               }}
                             >
                               {day.label}
@@ -1302,7 +1302,7 @@ useEffect(() => {
                         display: "flex",
                         justifyContent: "space-between",
                         fontSize: 11,
-                        color: "#96909a",
+                        color: "var(--muted)",
                       }}
                     >
                       <span>
@@ -1412,7 +1412,7 @@ useEffect(() => {
                       A quick look at your day.
                     </div>
                   </div>
-                  <Sparkles size={18} color="#c77b91" />
+                  <Sparkles size={18} color="var(--muted)" />
                 </div>
 
                 <div
@@ -1427,10 +1427,10 @@ useEffect(() => {
                     style={{
                       padding: 15,
                       borderRadius: 14,
-                      background: "rgba(130,55,80,.10)",
+                      background: "var(--soft)",
                     }}
                   >
-                    <CheckCircle2 size={18} color="#d58ba0" />
+                    <CheckCircle2 size={18} color="var(--green)" />
                     <div
                       style={{
                         fontSize: 22,
@@ -1447,10 +1447,10 @@ useEffect(() => {
                     style={{
                       padding: 15,
                       borderRadius: 14,
-                      background: "rgba(130,55,80,.10)",
+                      background: "var(--soft)",
                     }}
                   >
-                    <Flame size={18} color="#d58ba0" />
+                    <Flame size={18} color="var(--green)" />
                     <div
                       style={{
                         fontSize: 22,
@@ -1477,13 +1477,13 @@ useEffect(() => {
             <div
               style={{
                 textAlign: "center",
-                color: "#77717b",
+                color: "var(--muted)",
                 fontSize: 10,
                 marginTop: 35,
                 paddingBottom: 15,
               }}
             >
-              LIFEOS © 2026 · YOUR LIFE, YOUR PACE.
+              LUMORA © 2026 · YOUR LIFE, YOUR PACE.
             </div>
           </>
         ) : activePage === "Daily Log" ? (
@@ -1494,8 +1494,8 @@ useEffect(() => {
                   padding: "12px 16px",
                   marginBottom: 16,
                   borderRadius: 12,
-                  background: "rgba(190,75,100,.10)",
-                  color: "#e49aaa",
+                  background: "var(--soft)",
+                  color: "var(--green)",
                   fontSize: 13,
                 }}
               >
@@ -1525,8 +1525,8 @@ useEffect(() => {
                   padding: "12px 16px",
                   marginBottom: 16,
                   borderRadius: 12,
-                  background: "rgba(190,75,100,.10)",
-                  color: "#e49aaa",
+                  background: "var(--soft)",
+                  color: "var(--green)",
                   fontSize: 13,
                 }}
               >
@@ -1583,14 +1583,14 @@ useEffect(() => {
 
               <p
                 style={{
-                  color: "#858d9d",
+                  color: "var(--muted)",
                   fontSize: 13,
                   lineHeight: 1.7,
                   maxWidth: 360,
                   margin: "0 auto",
                 }}
               >
-                This space is being prepared. We're building each LifeOS
+                This space is being prepared. We're building each Lumora
                 module carefully, one feature at a time.
               </p>
 

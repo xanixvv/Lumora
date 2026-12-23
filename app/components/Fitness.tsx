@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
+import MuscleMap3D from "./MuscleMap3D";
 
 import {
   createFitnessActivity,
@@ -131,197 +132,6 @@ function formatDate(date: string) {
   });
 }
 
-function MuscleMap({
-  view,
-  muscleCounts,
-  selectedMuscle,
-  onSelect,
-}: {
-  view: "front" | "back";
-  muscleCounts: Record<MuscleGroup, number>;
-  selectedMuscle: MuscleGroup | null;
-  onSelect: (muscle: MuscleGroup) => void;
-}) {
-  const zones: {
-    muscle: MuscleGroup;
-    x: number;
-    y: number;
-    rx: number;
-    ry: number;
-    rotate?: number;
-  }[] =
-    view === "front"
-      ? [
-          { muscle: "Shoulders", x: 80, y: 91, rx: 22, ry: 15 },
-          { muscle: "Shoulders", x: 160, y: 91, rx: 22, ry: 15 },
-          { muscle: "Chest", x: 100, y: 119, rx: 22, ry: 18 },
-          { muscle: "Chest", x: 140, y: 119, rx: 22, ry: 18 },
-          { muscle: "Biceps", x: 62, y: 137, rx: 10, ry: 25, rotate: -12 },
-          { muscle: "Biceps", x: 178, y: 137, rx: 10, ry: 25, rotate: 12 },
-          { muscle: "Forearms", x: 49, y: 183, rx: 9, ry: 26, rotate: -8 },
-          { muscle: "Forearms", x: 191, y: 183, rx: 9, ry: 26, rotate: 8 },
-          { muscle: "Abs", x: 120, y: 163, rx: 23, ry: 32 },
-          { muscle: "Obliques", x: 91, y: 163, rx: 9, ry: 27 },
-          { muscle: "Obliques", x: 149, y: 163, rx: 9, ry: 27 },
-          { muscle: "Quads", x: 101, y: 247, rx: 15, ry: 47 },
-          { muscle: "Quads", x: 139, y: 247, rx: 15, ry: 47 },
-          { muscle: "Calves", x: 101, y: 332, rx: 10, ry: 35 },
-          { muscle: "Calves", x: 139, y: 332, rx: 10, ry: 35 },
-        ]
-      : [
-          { muscle: "Shoulders", x: 80, y: 91, rx: 22, ry: 15 },
-          { muscle: "Shoulders", x: 160, y: 91, rx: 22, ry: 15 },
-          { muscle: "Back", x: 120, y: 137, rx: 32, ry: 31 },
-          { muscle: "Lats", x: 89, y: 157, rx: 17, ry: 27, rotate: 8 },
-          { muscle: "Lats", x: 151, y: 157, rx: 17, ry: 27, rotate: -8 },
-          { muscle: "Triceps", x: 62, y: 137, rx: 10, ry: 25, rotate: -12 },
-          { muscle: "Triceps", x: 178, y: 137, rx: 10, ry: 25, rotate: 12 },
-          { muscle: "Forearms", x: 49, y: 183, rx: 9, ry: 26, rotate: -8 },
-          { muscle: "Forearms", x: 191, y: 183, rx: 9, ry: 26, rotate: 8 },
-          { muscle: "Glutes", x: 101, y: 206, rx: 17, ry: 17 },
-          { muscle: "Glutes", x: 139, y: 206, rx: 17, ry: 17 },
-          { muscle: "Hamstrings", x: 101, y: 259, rx: 14, ry: 42 },
-          { muscle: "Hamstrings", x: 139, y: 259, rx: 14, ry: 42 },
-          { muscle: "Calves", x: 101, y: 332, rx: 10, ry: 35 },
-          { muscle: "Calves", x: 139, y: 332, rx: 10, ry: 35 },
-        ];
-
-  const getZoneStyle = (muscle: MuscleGroup) => {
-    const count = muscleCounts[muscle];
-    const selected = selectedMuscle === muscle;
-
-    if (selected) {
-      return {
-        fill: "#d4b5ff",
-        opacity: 1,
-        stroke: "#f1e6ff",
-      };
-    }
-
-    if (count >= 4) {
-      return {
-        fill: "#bd8bff",
-        opacity: 0.95,
-        stroke: "#d8baff",
-      };
-    }
-
-    if (count >= 2) {
-      return {
-        fill: "#9360d2",
-        opacity: 0.85,
-        stroke: "#bd94ee",
-      };
-    }
-
-    if (count >= 1) {
-      return {
-        fill: "#70439f",
-        opacity: 0.8,
-        stroke: "#a47bc8",
-      };
-    }
-
-    return {
-      fill: "#27232f",
-      opacity: 0.72,
-      stroke: "#51465e",
-    };
-  };
-
-  return (
-    <svg
-      viewBox="0 0 240 390"
-      className="muscle-anatomy-svg"
-      role="img"
-      aria-label={`${view} anatomical muscle map`}
-    >
-      <defs>
-        <linearGradient id="bodyGradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#71677d" />
-          <stop offset="48%" stopColor="#383140" />
-          <stop offset="100%" stopColor="#17141c" />
-        </linearGradient>
-
-        <linearGradient id="muscleGlow" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#e0caff" />
-          <stop offset="100%" stopColor="#8052bd" />
-        </linearGradient>
-
-        <filter id="muscleShadow">
-          <feGaussianBlur stdDeviation="3" />
-        </filter>
-      </defs>
-
-      <g
-        fill="url(#bodyGradient)"
-        stroke="#756a82"
-        strokeOpacity="0.45"
-        strokeWidth="1.2"
-      >
-        <ellipse cx="120" cy="28" rx="20" ry="25" />
-        <path d="M109 51 L131 51 L134 69 L106 69 Z" />
-
-        <path d="M92 70 Q72 70 65 84 L76 111 Q79 133 85 157 L91 196 Q94 208 105 211 L135 211 Q146 208 149 196 L155 157 Q161 133 164 111 L175 84 Q168 70 148 70 Q135 76 120 76 Q105 76 92 70Z" />
-
-        <path d="M70 80 Q56 81 53 99 L39 166 Q35 182 43 192 L52 194 Q60 190 62 177 L80 113 Z" />
-        <path d="M170 80 Q184 81 187 99 L201 166 Q205 182 197 192 L188 194 Q180 190 178 177 L160 113 Z" />
-
-        <path d="M91 199 Q88 220 91 249 L94 294 L91 345 Q90 359 100 360 L112 359 Q118 355 116 341 L119 297 L120 219 Z" />
-        <path d="M149 199 Q152 220 149 249 L146 294 L149 345 Q150 359 140 360 L128 359 Q122 355 124 341 L121 297 L120 219 Z" />
-
-        <path d="M91 344 L91 372 Q92 380 105 380 L115 378 L112 358 L100 360 Z" />
-        <path d="M149 344 L149 372 Q148 380 135 380 L125 378 L128 358 L140 360 Z" />
-      </g>
-
-      {zones.map((zone, index) => {
-        const style = getZoneStyle(zone.muscle);
-
-        return (
-          <ellipse
-            key={`${zone.muscle}-${index}`}
-            cx={zone.x}
-            cy={zone.y}
-            rx={zone.rx}
-            ry={zone.ry}
-            transform={
-              zone.rotate
-                ? `rotate(${zone.rotate} ${zone.x} ${zone.y})`
-                : undefined
-            }
-            fill={style.fill}
-            fillOpacity={style.opacity}
-            stroke={style.stroke}
-            strokeWidth={selectedMuscle === zone.muscle ? 2 : 0.8}
-            strokeOpacity={0.8}
-            style={{
-              cursor: "pointer",
-              filter:
-                selectedMuscle === zone.muscle
-                  ? "drop-shadow(0 0 8px rgba(190,145,255,.75))"
-                  : "none",
-              transition: "all .2s ease",
-            }}
-            onClick={() => onSelect(zone.muscle)}
-          />
-        );
-      })}
-
-      <g
-        fill="none"
-        stroke="#d2c4e0"
-        strokeOpacity="0.2"
-        strokeWidth="0.8"
-      >
-        <path d="M120 78 L120 195" />
-        <path d="M90 145 Q120 153 150 145" />
-        <path d="M94 211 Q120 219 146 211" />
-        <path d="M120 219 L120 291" />
-        <path d="M100 296 L108 296 M132 296 L140 296" />
-      </g>
-    </svg>
-  );
-}
 
 export default function Fitness() {
   const [activities, setActivities] = useState<FitnessActivity[]>([]);
@@ -707,8 +517,8 @@ export default function Fitness() {
             padding: "12px 16px",
             marginBottom: 16,
             borderRadius: 12,
-            background: "rgba(241,142,150,.1)",
-            color: "#f18e96",
+            background: "var(--soft)",
+            color: "var(--green)",
             fontSize: 13,
           }}
         >
@@ -834,7 +644,7 @@ export default function Fitness() {
             <div className="muscle-body-stage">
               <div className="muscle-body-glow" />
 
-              <MuscleMap
+              <MuscleMap3D
                 view={bodyView}
                 muscleCounts={muscleCounts}
                 selectedMuscle={selectedMuscle}

@@ -12,6 +12,7 @@ import {
   Pencil,
   X,
 } from "lucide-react";
+import Sobriety from "./Soberity";
 
 export type HabitItem = {
   id: string;
@@ -337,6 +338,8 @@ export default function Habits({
           )}
         </div>
       </section>
+
+      <Sobriety />
 
       <div className="habits-note">
         <Sparkles size={14} />
