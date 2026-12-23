@@ -1,8 +1,8 @@
-
 import Link from "next/link";
 import { Suspense } from "react";
 import { signIn } from "@/app/auth/actions";
-import { LockKeyhole, Mail, ArrowRight, Sparkles } from "lucide-react";
+import { Mail, ArrowRight, Sparkles } from "lucide-react";
+import PasswordInput from "@/app/components/PasswordInput";
 
 type LoginPageProps = {
   searchParams: Promise<{
@@ -47,6 +47,7 @@ async function LoginContent({ searchParams }: LoginPageProps) {
 
         <form action={signIn} className="auth-form">
           <label htmlFor="email">Email address</label>
+
           <div className="auth-input-wrap">
             <Mail size={17} />
             <input
@@ -59,18 +60,17 @@ async function LoginContent({ searchParams }: LoginPageProps) {
             />
           </div>
 
-          <label htmlFor="password">Password</label>
-          <div className="auth-input-wrap">
-            <LockKeyhole size={17} />
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Enter your password"
-              autoComplete="current-password"
-              required
-            />
+          <div className="auth-password-label">
+            <label htmlFor="password">Password</label>
+            <Link href="/forgot-password">Forgot password?</Link>
           </div>
+
+          <PasswordInput
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autoComplete="current-password"
+          />
 
           <button type="submit" className="auth-submit">
             Sign in
@@ -95,12 +95,14 @@ async function LoginContent({ searchParams }: LoginPageProps) {
 
 export default function LoginPage({ searchParams }: LoginPageProps) {
   return (
-    <Suspense fallback={
-      <main className="auth-page">
-        <div className="auth-glow auth-glow-one" />
-        <div className="auth-glow auth-glow-two" />
-      </main>
-    }>
+    <Suspense
+      fallback={
+        <main className="auth-page">
+          <div className="auth-glow auth-glow-one" />
+          <div className="auth-glow auth-glow-two" />
+        </main>
+      }
+    >
       <LoginContent searchParams={searchParams} />
     </Suspense>
   );

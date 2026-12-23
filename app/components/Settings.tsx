@@ -32,6 +32,9 @@ import {
 } from "@/app/settings/actions";
 
 import NotificationPermission from "@/app/components/NotificationPermission";
+import { signOut } from "@/app/auth/actions";
+import { createClient } from "@/lib/supabase/client";
+import { Eye, EyeOff, LogOut } from "lucide-react";
 
 type ToggleProps = {
   label: string;
@@ -102,6 +105,7 @@ const initialSettings: SettingsData = {
   weeklySummary: true,
 };
 
+
 export default function Settings() {
   const [activeSection, setActiveSection] = useState("profile");
   const [form, setForm] = useState<SettingsData>(initialSettings);
@@ -110,6 +114,51 @@ export default function Settings() {
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState("");
+
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordMessage, setPasswordMessage] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+
+  async function changePassword() {
+  setPasswordError("");
+  setPasswordMessage("");
+
+  if (newPassword.length < 8) {
+    setPasswordError("Password must contain at least 8 characters.");
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    setPasswordError("Passwords do not match.");
+    return;
+  }
+
+  try {
+    setPasswordLoading(true);
+
+    const supabase = createClient();
+
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword,
+    });
+
+    if (error) throw error;
+
+    setPasswordMessage("Your password has been updated successfully.");
+    setNewPassword("");
+    setConfirmPassword("");
+  } catch (err) {
+    setPasswordError(
+      err instanceof Error ? err.message : "Unable to update password."
+    );
+  } finally {
+    setPasswordLoading(false);
+  }
+}
 
   useEffect(() => {
     let mounted = true;
@@ -669,6 +718,96 @@ export default function Settings() {
                         policies.
                       </p>
                     </div>
+
+                    <div className="settings-account-actions">
+  <div className="settings-account-heading">
+    <span className="settings-overline">ACCOUNT MANAGEMENT</span>
+    <h3>Account security</h3>
+    <p>Update your password or safely sign out of Lumora.</p>
+  </div>
+
+  <div className="settings-password-card">
+    <div className="settings-password-title">
+      <div className="settings-preference-icon">
+        <LockKeyhole size={17} />
+      </div>
+      <div>
+        <strong>Change password</strong>
+        <span>Choose a new password for your account.</span>
+      </div>
+    </div>
+
+    <label htmlFor="new-password">New password</label>
+    <div className="settings-password-input">
+      <input
+        id="new-password"
+        type={showNewPassword ? "text" : "password"}
+        value={newPassword}
+        onChange={(e) => setNewPassword(e.target.value)}
+        placeholder="At least 8 characters"
+        minLength={8}
+        autoComplete="new-password"
+      />
+      <button
+        type="button"
+        onClick={() => setShowNewPassword(!showNewPassword)}
+        aria-label="Toggle new password visibility"
+      >
+        {showNewPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+      </button>
+    </div>
+
+    <label htmlFor="confirm-new-password">Confirm new password</label>
+    <div className="settings-password-input">
+      <input
+        id="confirm-new-password"
+        type={showConfirmPassword ? "text" : "password"}
+        value={confirmPassword}
+        onChange={(e) => setConfirmPassword(e.target.value)}
+        placeholder="Enter your new password again"
+        autoComplete="new-password"
+      />
+      <button
+        type="button"
+        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+        aria-label="Toggle password confirmation visibility"
+      >
+        {showConfirmPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+      </button>
+    </div>
+
+    {passwordError && (
+      <p className="settings-password-error">{passwordError}</p>
+    )}
+
+    {passwordMessage && (
+      <p className="settings-password-success">{passwordMessage}</p>
+    )}
+
+    <button
+      type="button"
+      className="settings-change-password-button"
+      onClick={changePassword}
+      disabled={passwordLoading || !newPassword || !confirmPassword}
+    >
+      {passwordLoading ? "Updating..." : "Update password"}
+    </button>
+  </div>
+
+  <div className="settings-signout-card">
+    <div>
+      <strong>Sign out of Lumora</strong>
+      <p>End your current session on this device.</p>
+    </div>
+
+    <form action={signOut}>
+      <button type="submit" className="settings-signout-button">
+        <LogOut size={16} />
+        Sign out
+      </button>
+    </form>
+  </div>
+</div>
                   </div>
 
                   <div className="settings-security-item">

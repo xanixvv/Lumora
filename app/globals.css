@@ -11550,3 +11550,642 @@ html body .text-action{display:inline-flex!important;align-items:center;gap:3px;
 html body .nav-item>span[style]{display:none!important}
 html body .app-shell .sidebar .nav-item>span[style]:is(#_,*){display:none!important}
 html body .main-area [class*="error"]{padding-left:16px!important}
+
+
+/* =========================================
+   LUMORA — SOBRIETY TRACKER
+========================================= */
+
+.sobriety {
+  margin: 30px 0;
+}
+
+.sobriety-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.sobriety-eyebrow,
+.sobriety-card-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.sobriety-heading h2 {
+  margin: 10px 0 7px;
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.sobriety-heading p {
+  max-width: 540px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sobriety-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sobriety-toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sobriety-toggle-track {
+  position: relative;
+  width: 40px;
+  height: 23px;
+  border-radius: 30px;
+  background: var(--line);
+  transition: background .2s ease;
+}
+
+.sobriety-toggle-track::after {
+  content: "";
+  position: absolute;
+  width: 17px;
+  height: 17px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: white;
+  transition: transform .2s ease;
+}
+
+.sobriety-toggle input:checked + .sobriety-toggle-track {
+  background: #788d6b;
+}
+
+.sobriety-toggle input:checked + .sobriety-toggle-track::after {
+  transform: translateX(17px);
+}
+
+.sobriety-toggle input:focus-visible + .sobriety-toggle-track {
+  outline: 3px solid rgba(120, 141, 107, .25);
+}
+
+.sobriety-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.sobriety-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 8px 30px rgba(54, 48, 34, .035);
+}
+
+.sobriety-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sobriety-card-top h3 {
+  margin: 8px 0 4px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.sobriety-card-top p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sobriety-card-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 14px;
+}
+
+.sobriety-sage .sobriety-card-icon {
+  color: #647c57;
+  background: #e9eee3;
+}
+
+.sobriety-amber .sobriety-card-icon {
+  color: #96764a;
+  background: #f2eadb;
+}
+
+.sobriety-artwork {
+  height: 145px;
+  margin: 12px -4px 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+}
+
+.sobriety-sage .sobriety-artwork {
+  background: linear-gradient(135deg, #f0f2e9, #e6ebdf);
+}
+
+.sobriety-amber .sobriety-artwork {
+  background: linear-gradient(135deg, #f5f0e5, #eee4d1);
+}
+
+.sobriety-artwork svg {
+  display: block;
+  width: min(100%, 260px);
+  height: 100%;
+}
+
+.sobriety-streak {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sobriety-streak > div:first-child {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  column-gap: 7px;
+}
+
+.sobriety-streak span {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.sobriety-streak strong {
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 39px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.sobriety-streak small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sobriety-flame {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #788d6b;
+  background: #edf0e7;
+}
+
+.sobriety-amber .sobriety-flame {
+  color: #a18455;
+  background: #f3eddf;
+}
+
+.sobriety-mini-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 14px 0;
+}
+
+.sobriety-mini-stats > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sobriety-mini-stats svg {
+  color: #839477;
+}
+
+.sobriety-mini-stats strong {
+  color: var(--ink);
+}
+
+.sobriety-today {
+  padding: 16px;
+  border-radius: 13px;
+  background: var(--surface);
+}
+
+.sobriety-today-label {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.sobriety-today > p {
+  margin: 9px 0 14px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.sobriety-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 13px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sobriety-status.is-clean {
+  color: #647c57;
+}
+
+.sobriety-status.not-clean {
+  color: #a47754;
+}
+
+.sobriety-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.sobriety-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 9px 13px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .18s ease, opacity .18s ease;
+}
+
+.sobriety-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.sobriety-actions button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.sobriety-clean-button {
+  border: 1px solid #7c916f;
+  color: white;
+  background: #788d6b;
+}
+
+.sobriety-log-button {
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: transparent;
+}
+
+.sobriety-amount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sobriety-amount input {
+  width: 65px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--card);
+}
+
+.sobriety-error {
+  padding: 12px 15px;
+  border-radius: 10px;
+  color: #9b5147;
+  background: #f7e9e5;
+  font-size: 12px;
+}
+
+.sobriety-intro,
+.sobriety-loading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.sobriety-intro-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  color: #788d6b;
+  background: #edf0e7;
+}
+
+.sobriety-intro strong {
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.sobriety-intro p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.sobriety-loading {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sobriety-saving {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media (max-width: 760px) {
+  .sobriety-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sobriety-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sobriety-card {
+    padding: 19px;
+  }
+}
+
+@media (max-width: 420px) {
+  .sobriety-actions {
+    flex-direction: column;
+  }
+
+  .sobriety-actions button {
+    width: 100%;
+  }
+
+  .sobriety-mini-stats {
+    gap: 12px;
+  }
+}
+
+/* =========================================
+   AUTH — PASSWORD VISIBILITY & RECOVERY
+========================================= */
+
+.auth-password-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.auth-password-label label {
+  margin-top: 0;
+}
+
+.auth-password-label a {
+  color: var(--muted);
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.auth-password-label a:hover {
+  color: var(--ink);
+}
+
+.password-input-wrap input {
+  min-width: 0;
+  flex: 1;
+}
+
+.password-visibility-button {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.password-visibility-button:hover {
+  color: var(--ink);
+  background: var(--soft);
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ACCOUNT SECURITY */
+
+.settings-account-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.settings-account-heading h3 {
+  margin: 8px 0 5px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.settings-account-heading p,
+.settings-password-title span,
+.settings-signout-card p {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.settings-password-card,
+.settings-signout-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+}
+
+.settings-password-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.settings-password-title > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settings-password-title strong,
+.settings-signout-card strong {
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.settings-password-card > label {
+  display: block;
+  margin: 13px 0 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.settings-password-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--soft);
+}
+
+.settings-password-input input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+}
+
+.settings-password-input button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+.settings-change-password-button {
+  width: 100%;
+  min-height: 43px;
+  margin-top: 17px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--green);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.settings-change-password-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.settings-password-error,
+.settings-password-success {
+  margin: 10px 0 0;
+  font-size: 11px;
+}
+
+.settings-password-error {
+  color: var(--red);
+}
+
+.settings-password-success {
+  color: var(--green);
+}
+
+.settings-signout-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.settings-signout-card p {
+  margin: 5px 0 0;
+}
+
+.settings-signout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--soft);
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.settings-signout-button:hover {
+  background: var(--surface-hover);
+}
+
+@media (max-width: 520px) {
+  .settings-signout-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-signout-button {
+    width: 100%;
+  }
+}

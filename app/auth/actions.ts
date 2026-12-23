@@ -1,4 +1,3 @@
-
 "use server";
 
 import { createClient } from "@/lib/supabase/server";
@@ -62,6 +61,28 @@ export async function signIn(formData: FormData) {
 
   revalidatePath("/", "layout");
   redirect("/");
+}
+
+export async function requestPasswordReset(formData: FormData) {
+  const supabase = await createClient();
+
+  const email = String(formData.get("email") || "").trim();
+
+  if (!email) {
+    redirect("/forgot-password?error=Please%20enter%20your%20email");
+  }
+
+  const origin = (await headers()).get("origin");
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/reset-password`,
+  });
+
+  if (error) {
+    redirect(`/forgot-password?error=${encodeURIComponent(error.message)}`);
+  }
+
+  redirect("/forgot-password?message=If%20an%20account%20exists%2C%20a%20reset%20link%20has%20been%20sent");
 }
 
 export async function signOut() {
