@@ -11733,3 +11733,87 @@ body{background-image:radial-gradient(ellipse at 75% 0%,rgba(208,194,226,.32),tr
 .icon-button,.date-chip{color:#77668c!important;background:rgba(255,255,255,.68)!important;border-color:rgba(94,75,119,.13)!important}
 @media(max-width:1050px){.sidebar{gap:12px!important;padding-inline:18px!important}.brand-caption{display:none!important}.nav-item{padding:10px!important}.nav-item span{display:none!important}}
 @media(max-width:760px){.sidebar{height:auto!important;min-height:68px!important;padding:10px 15px!important;gap:10px!important}.brand-name{font-size:22px!important}.nav-list{justify-content:flex-end!important}.nav-item{padding:10px!important}.nav-item span{display:none!important}.nav-preferences,.sidebar-bottom{display:none!important}.main-area{padding:25px 16px 45px!important}.topbar{align-items:flex-start!important;gap:14px!important}.header-actions .date-chip{display:none!important}.page-heading{font-size:34px!important}}
+
+
+/* FINAL LAYOUT CORRECTIONS — explicit desktop navigation and spacing */
+:root{
+ --background:#f5f1f7!important;
+ --surface:rgba(255,255,255,.88)!important;
+ --surface-hover:#eee7f3!important;
+ --foreground:#30263b!important;
+ --muted:#817789!important;
+ --accent:#866ba5!important;
+}
+body{background:#f5f1f7!important;color:#30263b!important}
+.sidebar{
+ display:flex!important;
+ flex-direction:row!important;
+ justify-content:space-between!important;
+ align-items:center!important;
+ width:100%!important;
+ height:88px!important;
+ min-height:88px!important;
+}
+.sidebar>.brand{
+ display:flex!important;
+ width:auto!important;
+ min-width:190px!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+}
+.brand-details{display:flex!important;flex-direction:column!important;gap:1px!important;visibility:visible!important;opacity:1!important}
+.brand-name{display:block!important}
+.brand-caption{display:block!important;font-size:8px!important}
+.sidebar>.nav-list{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:center!important;
+ flex:1 1 auto!important;
+ width:auto!important;
+ height:auto!important;
+ margin:0 18px!important;
+ padding:0!important;
+}
+.sidebar>.nav-list>.nav-item{
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ width:auto!important;
+ height:42px!important;
+}
+.sidebar>.nav-list>.nav-item>span{display:inline!important;visibility:visible!important;opacity:1!important}
+.sidebar>.nav-preferences{display:flex!important;flex:0 0 auto!important;align-items:center!important}
+.sidebar>.nav-preferences>.nav-item{display:flex!important;align-items:center!important}
+.sidebar>.sidebar-bottom{display:flex!important;flex:0 0 auto!important;align-items:center!important;margin:0!important}
+.sidebar-quote{display:none!important}
+.profile-card{display:flex!important;align-items:center!important}
+.sidebar-close{display:none!important}
+.stats-grid{
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:24px!important;
+ margin:30px 0 32px!important;
+}
+.stats-grid>.card{padding:25px!important;min-height:190px!important}
+.section-grid{gap:24px!important}
+.section-card{padding:27px!important}
+.welcome-banner{margin-bottom:30px!important;padding:34px 38px!important}
+@media(max-width:1250px){
+ .sidebar{gap:10px!important;padding-inline:20px!important}
+ .sidebar>.nav-list{justify-content:flex-start!important;margin-inline:8px!important}
+ .sidebar>.nav-list>.nav-item{padding-inline:9px!important}
+ .sidebar>.nav-list>.nav-item>span{display:none!important}
+ .brand-caption{display:none!important}
+}
+@media(max-width:760px){
+ .sidebar{height:70px!important;min-height:70px!important;justify-content:space-between!important}
+ .sidebar>.brand{min-width:0!important}
+ .sidebar>.nav-list{justify-content:flex-end!important;margin:0!important}
+ .sidebar>.nav-list>.nav-item>span{display:none!important}
+ .sidebar>.nav-preferences,.sidebar>.sidebar-bottom{display:none!important}
+ .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin:22px 0!important}
+ .stats-grid>.card{padding:17px!important;min-height:160px!important}
+ .section-grid{gap:16px!important}
+ .welcome-banner{padding:25px 22px!important}
+}
