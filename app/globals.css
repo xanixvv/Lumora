@@ -3158,16 +3158,6 @@ a {
   letter-spacing: -1.7px;
 }
 
-.finance-hero h1 span { color: var(--accent); }
-
-.finance-hero p {
-  max-width: 490px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
 .finance-add-button,
 .finance-submit {
   display: flex;
@@ -3813,25 +3803,6 @@ a {
   animation: reminders-enter 0.4s ease;
 }
 
-.analytics-hero h1 {
-  margin: 13px 0 8px;
-  color: var(--foreground);
-  font-family: var(--sans);
-  font-size: clamp(30px, 4vw, 39px);
-  font-weight: 600;
-  letter-spacing: -1.7px;
-}
-
-.analytics-hero h1 span { color: var(--accent); }
-
-.analytics-hero p {
-  max-width: 480px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
 .analytics-period {
   display: flex;
   align-items: center;
@@ -4397,16 +4368,6 @@ a {
   font-size: clamp(30px, 4vw, 39px);
   font-weight: 600;
   letter-spacing: -1.7px;
-}
-
-.notes-hero h1 span { color: var(--accent); }
-
-.notes-hero p {
-  max-width: 480px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
 }
 
 .notes-create-button,
