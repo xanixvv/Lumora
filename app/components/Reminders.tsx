@@ -694,22 +694,7 @@ export default function Reminders() {
   return (
     <section className="reminders-page">
       <div className="reminders-heading">
-        <div>
-          <div className="reminders-eyebrow">
-            <Bell size={14} />
-            STAY ON TRACK
-          </div>
-
-          <h1>
-            Reminders<span>.</span>
-          </h1>
-
-          <p>
-            Keep track of what matters. One reminder at a time.
-          </p>
-        </div>
-
-        <button
+            <button
           className="reminder-add-button"
           onClick={openNewForm}
         >

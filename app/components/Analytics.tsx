@@ -851,11 +851,6 @@ export default function Analytics() {
   return (
     <section className="analytics-page">
       <div className="analytics-hero">
-        <div>
-          <h1>Analytics<span>.</span></h1>
-          <p>Understand your patterns. Celebrate your progress. Keep growing.</p>
-        </div>
-
         <div className="analytics-period">
           <CalendarDays size={15} />
           {(["7 days", "30 days", "90 days"] as Period[]).map((item) => (

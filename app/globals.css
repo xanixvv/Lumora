@@ -3148,13 +3148,6 @@ a {
   animation: reminders-enter 0.4s ease;
 }
 
-.finance-hero {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 25px;
-  margin-bottom: 28px;
-}
 
 .finance-hero h1 {
   margin: 13px 0 8px;
@@ -3820,15 +3813,6 @@ a {
   animation: reminders-enter 0.4s ease;
 }
 
-.analytics-hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 25px;
-}
-
 .analytics-hero h1 {
   margin: 13px 0 8px;
   color: var(--foreground);
@@ -4404,15 +4388,6 @@ a {
   max-width: 1250px;
   margin: 0 auto;
   animation: reminders-enter 0.4s ease;
-}
-
-.notes-hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 20px;
-  margin-bottom: 25px;
 }
 
 .notes-hero h1 {

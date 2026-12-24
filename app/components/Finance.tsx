@@ -302,14 +302,6 @@ export default function Finance() {
   return (
     <section className="finance-page">
       <div className="finance-hero">
-        <div>
-          <h1>Your Finance<span>.</span></h1>
-          <p>
-            Understand where your money goes, track what comes in,
-            and make every rupee count.
-          </p>
-        </div>
-
         <button
           className="finance-add-button"
           onClick={openAddForm}
