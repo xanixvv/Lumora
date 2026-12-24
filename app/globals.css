@@ -13915,3 +13915,41 @@ html body .lumora-ai .lumora-ai-composer textarea::placeholder {
   -webkit-text-fill-color: var(--ai-muted) !important;
   opacity: 0.8;
 }
+
+/* LUMORA AUTH — REMOVE DOUBLE INPUT BOX EFFECT */
+
+.auth-input-wrap {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.auth-input-wrap:focus-within {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.auth-input-wrap input {
+  background: var(--soft) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 11px !important;
+  padding: 0 13px !important;
+  min-width: 0;
+  box-shadow: none !important;
+}
+
+.auth-input-wrap input:focus {
+  border-color: var(--green) !important;
+  outline: none !important;
+}
+
+/* Keep password visibility control clean */
+.password-visibility-button {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
