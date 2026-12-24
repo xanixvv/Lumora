@@ -496,19 +496,7 @@ export default function Notes() {
       )}
 
       <div className="notes-hero">
-        <div>
-          <div className="section-eyebrow">
-            <BookOpen size={14} />
-            YOUR THOUGHTS, IN ONE PLACE
-          </div>
-          <h1>Notes<span>.</span></h1>
-          <p>
-            A little space for big ideas, plans, reminders and everything
-            worth remembering.
-          </p>
-        </div>
-
-        <button className="notes-create-button" onClick={openNewNote}>
+          <button className="notes-create-button" onClick={openNewNote}>
           <Plus size={17} />
           New note
         </button>

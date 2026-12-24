@@ -539,40 +539,6 @@ export default function Goals() {
           flexWrap: "wrap",
         }}
       >
-        <div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              color: "var(--muted)",
-              fontSize: 10,
-              letterSpacing: 2,
-              fontWeight: 700,
-              marginBottom: 9,
-            }}
-          >
-            <Target size={14} />
-            YOUR FUTURE, IN PROGRESS
-          </div>
-
-          <h2
-            style={{
-              fontSize: 25,
-              fontWeight: 700,
-              color: "var(--ink)",
-              margin: 0,
-              fontFamily: "Outfit, sans-serif",
-            }}
-          >
-            Goals & milestones
-          </h2>
-
-          <p style={{ ...styles.muted, marginTop: 7 }}>
-            Big things happen when you make small progress consistently.
-          </p>
-        </div>
-
         <button style={styles.button} onClick={openCreateModal}>
           <Plus size={16} />
           Create a goal

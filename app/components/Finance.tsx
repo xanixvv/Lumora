@@ -303,11 +303,6 @@ export default function Finance() {
     <section className="finance-page">
       <div className="finance-hero">
         <div>
-          <div className="section-eyebrow">
-            <Wallet size={14} />
-            MONEY MANAGEMENT
-          </div>
-
           <h1>Your Finance<span>.</span></h1>
           <p>
             Understand where your money goes, track what comes in,

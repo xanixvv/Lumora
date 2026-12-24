@@ -852,10 +852,6 @@ export default function Analytics() {
     <section className="analytics-page">
       <div className="analytics-hero">
         <div>
-          <div className="section-eyebrow">
-            <BarChart3 size={14} />
-            YOUR PERSONAL DATA STUDIO
-          </div>
           <h1>Analytics<span>.</span></h1>
           <p>Understand your patterns. Celebrate your progress. Keep growing.</p>
         </div>
